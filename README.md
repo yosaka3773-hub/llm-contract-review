@@ -32,8 +32,8 @@ contract_review/
 ├─ deliverables/                 交给课程的材料
 │   ├─ 第11周-文献与技术路线/     docx + pdf
 │   ├─ 第12周-M1-EDA/             docx + pdf
-│   ├─ 项目管理/                  里程碑达成表、AI 使用声明表
-│   └─ templates/                 课程模板（W11 / M1）
+│   └─ 项目管理/                  里程碑达成表、AI 使用声明表
+├─ assets/templates/             课程模板副本（W11 / M1，构建文档用，不是交付物）
 ├─ notebooks/                    项目全流程演示.ipynb（答辩用，已带输出）
 ├─ logs/实验日志.md               每日记录（日期/任务/结果/问题/改进）
 ├─ PROJECT_SPEC.md               唯一口径（数据 / 指标 / 方法 / 环境边界）

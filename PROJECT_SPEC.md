@@ -62,7 +62,8 @@
 src/          代码：config.py、一键复现.py、01_数据集/、02_数据分析/、03_可视化/、04_文档/、05_模型/
 data/         输入：raw/（合同原文）、processed/（jsonl、clauses.csv、train.csv、test.csv）
 outputs/      产物：figures/、tables/、predictions/、RESULTS.md
-deliverables/ 交付：第11周-文献与技术路线/、第12周-M1-EDA/、项目管理/、templates/
+deliverables/ 交付：第11周-文献与技术路线/、第12周-M1-EDA/、项目管理/（只放要交的东西）
+assets/       素材：templates/（课程模板副本，构建文档用）
 notebooks/    演示：项目全流程演示.ipynb
 logs/         过程：实验日志.md
 ```
@@ -71,7 +72,8 @@ logs/         过程：实验日志.md
 1. 新脚本放进对应功能文件夹；文件名用"动作 + 对象"（如 `生成合同语料.py`）。
 2. 路径一律走 `src/config.py` 的常量，脚本里不出现 `E:\...` 或手拼的 `out/`、`docs/`。
 3. 加新步骤时同步更新 `一键复现.py` 的 STEPS 与 README。
-4. outputs/ 里的东西都可以删了重跑；deliverables/ 里的是要交的，删了要重新生成。
+4. outputs/ 里的东西都可以删了重跑；deliverables/ 里的是要交的，删了要重新生成；
+   assets/ 是外部素材副本（课程模板），不是项目产物。
 
 ## 6. 已交付物
 

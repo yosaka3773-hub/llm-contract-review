@@ -16,7 +16,8 @@ TABLES = os.path.join(OUTPUTS, 'tables')         # 结果表 / 统计 json
 PRED = os.path.join(OUTPUTS, 'predictions')      # 各方法测试集预测
 
 DELIVERABLES = os.path.join(ROOT, 'deliverables')        # 要交给课程的材料
-TEMPLATES = os.path.join(DELIVERABLES, 'templates')      # 课程模板
+ASSETS = os.path.join(ROOT, 'assets')                    # 外部素材（课程模板副本）
+TEMPLATES = os.path.join(ASSETS, 'templates')            # 课程模板，构建文档用
 DOC_W11 = os.path.join(DELIVERABLES, '第11周-文献与技术路线')
 DOC_M1 = os.path.join(DELIVERABLES, '第12周-M1-EDA')
 DOC_PM = os.path.join(DELIVERABLES, '项目管理')
