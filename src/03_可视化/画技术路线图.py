@@ -17,7 +17,8 @@ plt.rcParams['axes.unicode_minus'] = False
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
 sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
-OUT = os.path.join(ROOT, 'out', 'figures')
+import config
+OUT = config.FIG
 os.makedirs(OUT, exist_ok=True)
 
 # (阶段名, 该阶段的步骤列表, 里程碑标注)

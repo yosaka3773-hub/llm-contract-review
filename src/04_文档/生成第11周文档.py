@@ -12,9 +12,10 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
 sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
-TPL = os.path.join(ROOT, 'docs', 'templates', 'W11-template.docx')
-OUT = os.path.join(ROOT, 'docs', '计算机2641-261103670106-余林波-文献与技术路线.docx')
-FIG = os.path.join(ROOT, 'out', 'figures', 'fig4-1_roadmap.png')
+import config
+TPL = os.path.join(config.TEMPLATES, 'W11-template.docx')
+OUT = os.path.join(config.DOC_W11, '计算机2641-261103670106-余林波-文献与技术路线.docx')
+FIG = os.path.join(config.FIG, 'fig4-1_roadmap.png')
 
 d = Document(TPL)
 

@@ -13,12 +13,13 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
 sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
-TPL = os.path.join(ROOT, 'docs', 'templates', 'M1-template.docx')
-OUT = os.path.join(ROOT, 'docs', '计算机2641-261103670106-余林波-M1-EDA.docx')
-FIG = os.path.join(ROOT, 'out', 'figures')
+import config
+TPL = os.path.join(config.TEMPLATES, 'M1-template.docx')
+OUT = os.path.join(config.DOC_M1, '计算机2641-261103670106-余林波-M1-EDA.docx')
+FIG = config.FIG
 
-stats = json.load(open(os.path.join(ROOT, 'out', 'eda_stats.json'), encoding='utf-8'))
-split = json.load(open(os.path.join(ROOT, 'out', 'split_stats.json'), encoding='utf-8'))
+stats = json.load(open(os.path.join(config.TABLES, 'eda_stats.json'), encoding='utf-8'))
+split = json.load(open(os.path.join(config.TABLES, 'split_stats.json'), encoding='utf-8'))
 
 d = Document(TPL)
 
@@ -428,29 +429,35 @@ C52 = [
 put_after('5.2 对清洗与建模的影响', build_texts(C52))
 
 C61 = [
-    '代码按"做什么"分组成 4 个子文件夹，每个脚本可独立运行，也可由 src/一键复现.py 串起来跑：',
+    '代码按"做什么"分组；产物按"能不能重新生成"分开：data 是输入，outputs 是可再生产物，'
+    'deliverables 是要交给课程的材料。',
     'contract_review/',
-    '├─ src/',
-    '│   ├─ config.py              统一口径（路径、种子、类别清单、规模校验）',
-    '│   ├─ 一键复现.py            按依赖顺序跑完全部脚本',
-    '│   ├─ 01_数据集/',
-    '│   │   ├─ 生成合同语料.py     生成 60 份仿真实合同与条款级标注',
-    '│   │   └─ 划分与口径统计.py   按合同分层划分 + 交叉指标',
-    '│   ├─ 02_数据分析/',
-    '│   │   ├─ 探索性分析EDA.py    EDA 统计与 8 张图（输出 eda_stats.json）',
-    '│   │   └─ 项目全流程演示.ipynb 分步演示（Notebook，便于答辩）',
-    '│   ├─ 03_可视化/',
-    '│   │   └─ 画技术路线图.py     生成图4-1（M1—M7）',
-    '│   └─ 04_文档/',
-    '│       ├─ 生成第11周文档.py   填模板生成文献与技术路线文档',
-    '│       ├─ 生成M1文档.py       填模板生成 M1-EDA 报告',
-    '│       └─ 导出PDF.py          可选：调用 Word 导出 PDF',
-    '├─ data/raw/                  60 份合同原文 txt',
-    '├─ data/processed/            contracts.jsonl、clauses.csv',
-    '├─ out/figures/               EDA 图 8 张 + 技术路线图',
-    '├─ docs/                      交付文档（docx + pdf）与 templates/ 模板',
-    '├─ PROJECT_SPEC.md            唯一口径（数据/指标/方法/边界）',
-    '└─ README.md                  运行说明',
+    '├─ src/                          代码（按功能分 5 组）',
+    '│   ├─ config.py                 统一口径：路径、种子、类别清单、规模校验',
+    '│   ├─ 一键复现.py               入口，按依赖顺序跑完全部',
+    '│   ├─ 01_数据集/                生成合同语料.py、清洗与切分校验.py、划分与口径统计.py',
+    '│   ├─ 02_数据分析/              探索性分析EDA.py',
+    '│   ├─ 03_可视化/                画技术路线图.py、画甘特图.py',
+    '│   ├─ 04_文档/                  生成第11周文档.py、生成M1文档.py、导出PDF.py',
+    '│   └─ 05_模型/                  common_eval.py、01_规则基线.py、02_TFIDF线性.py、',
+    '│                                03_检索式kNN.py、04_汇总对比.py、05_跨类别泛化.py',
+    '├─ data/',
+    '│   ├─ raw/                      60 份合同原文 txt',
+    '│   └─ processed/                contracts.jsonl、clauses.csv、train.csv、test.csv',
+    '├─ outputs/                      实验产物（可由脚本重新生成）',
+    '│   ├─ figures/                  14 张图（EDA 8 张 + 路线图 + 甘特图 + 对比/混淆/热力图）',
+    '│   ├─ tables/                   结果表与统计 json',
+    '│   ├─ predictions/              三种方法的测试集预测',
+    '│   └─ RESULTS.md                实验结果汇总（报告数字的唯一来源）',
+    '├─ deliverables/                 交给课程的材料',
+    '│   ├─ 第11周-文献与技术路线/     docx + pdf',
+    '│   ├─ 第12周-M1-EDA/             docx + pdf',
+    '│   ├─ 项目管理/                  里程碑达成表、AI 使用声明表',
+    '│   └─ templates/                 课程模板（W11 / M1）',
+    '├─ notebooks/项目全流程演示.ipynb 分步演示（答辩用）',
+    '├─ logs/实验日志.md               每日记录（日期/任务/结果/问题/改进）',
+    '├─ PROJECT_SPEC.md               唯一口径（数据/指标/方法/环境边界）',
+    '└─ README.md                     运行说明',
 ]
 put_after('6.1 代码仓库结构', build_texts(C61))
 

@@ -11,6 +11,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
 sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
+import config
 PROC = os.path.join(ROOT, 'data', 'processed')
 cl = pd.read_csv(os.path.join(PROC, 'clauses.csv'))
 doc_ids = sorted(cl['doc_id'].unique())
@@ -45,6 +46,6 @@ sub = cl[cl['is_risk'] == 1]
 pairs = sub.groupby('category')['risk_type'].nunique()
 out['risk_type_by_category_purity'] = int((pairs == 1).sum()) / len(pairs)
 
-json.dump(out, open(os.path.join(ROOT, 'out', 'split_stats.json'), 'w', encoding='utf-8'),
+json.dump(out, open(os.path.join(config.TABLES, 'split_stats.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))

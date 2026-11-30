@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import config
 
-OUT = config.OUT
+OUT = config.TABLES
 RAW = config.DATA_RAW
 PROC = config.DATA_PROC
 
@@ -105,4 +105,4 @@ print('训练：%d 份合同 / %d 条（风险 %d，%.2f%%）'
 print('测试：%d 份合同 / %d 条（风险 %d，%.2f%%）'
       % (stats['split']['test_docs'], len(test), stats['split']['test_risk'],
          stats['split']['test_risk_ratio'] * 100))
-print('已保存 data/processed/train.csv、test.csv 与 out/clean_stats.json')
+print('已保存 data/processed/train.csv、test.csv 与 outputs/tables/clean_stats.json')

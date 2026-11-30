@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 import config
 import common_eval as ce
 
-OUT = config.OUT
+OUT = config.TABLES
 FIG = config.FIG
 
 METHODS = [('rules', 'A 规则基线'), ('tfidf', 'B TF-IDF+LR'), ('knn', 'C1 检索式 kNN')]
@@ -74,7 +74,7 @@ def plot_bars(df):
 def plot_confusions(detail):
     fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.2), dpi=170)
     for ax, (key, name) in zip(axes, METHODS):
-        p = os.path.join(OUT, 'pred_%s.csv' % key)
+        p = os.path.join(config.PRED, 'pred_%s.csv' % key)
         if not os.path.exists(p):
             continue
         pred = pd.read_csv(p)

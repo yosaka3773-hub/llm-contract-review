@@ -57,7 +57,7 @@ def eval_multi(y_true, y_pred, labels):
 
 def save_pred(name, test, col_name, values, out_dir=None):
     """保存测试集预测，供汇总脚本统一算指标（避免每个方法各算一套）。"""
-    out_dir = out_dir or config.OUT
+    out_dir = out_dir or config.PRED
     df = pd.DataFrame({'clause_id': test['clause_id'].values, col_name: values})
     path = os.path.join(out_dir, 'pred_%s.csv' % name)
     df.to_csv(path, index=False, encoding='utf-8-sig')
@@ -65,7 +65,7 @@ def save_pred(name, test, col_name, values, out_dir=None):
 
 
 def dump(name, payload, out_dir=None):
-    out_dir = out_dir or config.OUT
+    out_dir = out_dir or config.TABLES
     path = os.path.join(out_dir, 'result_%s.json' % name)
     json.dump(payload, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return path

@@ -27,7 +27,7 @@ import config
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
 plt.rcParams['axes.unicode_minus'] = False
 
-OUT = config.OUT
+OUT = config.TABLES
 FIG = config.FIG
 CATS = config.CLAUSE_CATEGORIES
 K = 5

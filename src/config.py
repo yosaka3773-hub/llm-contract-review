@@ -10,9 +10,16 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_RAW = os.path.join(ROOT, 'data', 'raw')
 DATA_PROC = os.path.join(ROOT, 'data', 'processed')
-OUT = os.path.join(ROOT, 'out')
-FIG = os.path.join(OUT, 'figures')
-DOCS = os.path.join(ROOT, 'docs')
+OUTPUTS = os.path.join(ROOT, 'outputs')          # 实验产物（可重新生成）
+FIG = os.path.join(OUTPUTS, 'figures')           # 图
+TABLES = os.path.join(OUTPUTS, 'tables')         # 结果表 / 统计 json
+PRED = os.path.join(OUTPUTS, 'predictions')      # 各方法测试集预测
+
+DELIVERABLES = os.path.join(ROOT, 'deliverables')        # 要交给课程的材料
+TEMPLATES = os.path.join(DELIVERABLES, 'templates')      # 课程模板
+DOC_W11 = os.path.join(DELIVERABLES, '第11周-文献与技术路线')
+DOC_M1 = os.path.join(DELIVERABLES, '第12周-M1-EDA')
+DOC_PM = os.path.join(DELIVERABLES, '项目管理')
 
 CLAUSES_CSV = os.path.join(DATA_PROC, 'clauses.csv')
 CONTRACTS_JSONL = os.path.join(DATA_PROC, 'contracts.jsonl')

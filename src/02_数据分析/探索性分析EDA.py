@@ -23,8 +23,9 @@ plt.rcParams['axes.unicode_minus'] = False
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
 sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
+import config
 PROC = os.path.join(ROOT, 'data', 'processed')
-FIG = os.path.join(ROOT, 'out', 'figures')
+FIG = config.FIG
 os.makedirs(FIG, exist_ok=True)
 
 cl = pd.read_csv(os.path.join(PROC, 'clauses.csv'))
@@ -162,7 +163,7 @@ fig.tight_layout()
 fig.savefig(os.path.join(FIG, 'fig2-8_heatmap.png'))
 plt.close(fig)
 
-json.dump(stats, open(os.path.join(ROOT, 'out', 'eda_stats.json'), 'w', encoding='utf-8'),
+json.dump(stats, open(os.path.join(config.TABLES, 'eda_stats.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 
 # ---------- 文本摘要 ----------
@@ -182,7 +183,7 @@ lines.append('- 数据质量：缺失 %s；重复条款文本 %d 条（%.1f%%）
                 qa['dup_ratio'] * 100, qa['n_unique_text'], qa['len_lt_30'], qa['len_gt_300']))
 lines.append('- 模板集中度：最高频前缀「%s…」占 %.1f%%'
              % (qa['top_prefix'], qa['top_prefix_share'] * 100))
-open(os.path.join(ROOT, 'out', 'eda_summary.md'), 'w', encoding='utf-8').write('\n'.join(lines))
+open(os.path.join(config.TABLES, 'eda_summary.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 print('\n'.join(lines))
 print('\n图已输出到', FIG)

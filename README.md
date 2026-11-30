@@ -8,41 +8,34 @@
 
 ## 目录结构
 
-代码按"做什么"分组，每个脚本都能单独运行：
+原则：**data 是输入，outputs 是可再生产物，deliverables 是要交的材料**，三者不混放。
 
 ```
 contract_review/
-├─ src/
+├─ src/                          代码（按功能分 5 组，每个脚本可独立运行）
 │   ├─ config.py                 统一口径：路径、种子、类别清单、规模校验
-│   ├─ 一键复现.py                按依赖顺序跑完全部脚本
-│   ├─ 01_数据集/
-│   │   ├─ 生成合同语料.py         生成 60 份合同与条款级标注（种子 20261116）
-│   │   └─ 划分与口径统计.py       按合同 8:2 分层划分 + 交叉指标
-│   ├─ 02_数据分析/
-│   │   ├─ 探索性分析EDA.py        EDA 统计与 8 张图 → out/eda_stats.json
-│   │   └─ 项目全流程演示.ipynb    Notebook 分步演示（答辩用，已带输出）
-│   ├─ 03_可视化/
-│   │   ├─ 画技术路线图.py         生成图4-1（含 M1—M7 里程碑）
-│   │   └─ 画甘特图.py             甘特图（计划 vs 实际）
-│   ├─ 04_文档/
-│   │   ├─ 生成第11周文档.py       填模板 → 文献与技术路线.docx
-│   │   ├─ 生成M1文档.py           填模板 → M1-EDA.docx
-│   │   └─ 导出PDF.py              可选：调 Word 导出 PDF
-│   └─ 05_模型/
-│       ├─ common_eval.py         评测公共函数（同一测试集、同一指标）
-│       ├─ 01_规则基线.py          A：正则 + 关键词 + 规则表
-│       ├─ 02_TFIDF线性.py         B：TF-IDF(char n-gram) + 逻辑回归 / 线性 SVM
-│       ├─ 03_检索式kNN.py         C1：TF-IDF 余弦 + k 近邻投票
-│       ├─ 04_汇总对比.py          对比表 + 指标柱状图 + 混淆矩阵
-│       └─ 05_跨类别泛化.py        留一类别交叉验证（LOCO）
-├─ data/raw/                     60 份合同原文 C001.txt ~ C060.txt
-├─ data/processed/               contracts.jsonl、clauses.csv
-├─ out/figures/                  EDA 图 8 张 + 技术路线图
-├─ out/*.json                    eda_stats.json、split_stats.json
-├─ docs/                         交付文档（docx + pdf）与 templates/ 模板
-├─ docs/项目管理/                 甘特图、里程碑达成表、AI 使用声明表
+│   ├─ 一键复现.py               入口，按依赖顺序跑完全部
+│   ├─ 01_数据集/                生成合同语料.py、清洗与切分校验.py、划分与口径统计.py
+│   ├─ 02_数据分析/              探索性分析EDA.py
+│   ├─ 03_可视化/                画技术路线图.py、画甘特图.py
+│   ├─ 04_文档/                  生成第11周文档.py、生成M1文档.py、导出PDF.py
+│   └─ 05_模型/                  common_eval.py、01_规则基线.py、02_TFIDF线性.py、
+│                                03_检索式kNN.py、04_汇总对比.py、05_跨类别泛化.py
+├─ data/
+│   ├─ raw/                      60 份合同原文 C001.txt ~ C060.txt
+│   └─ processed/                contracts.jsonl、clauses.csv、train.csv、test.csv
+├─ outputs/                      实验产物（可由脚本重新生成）
+│   ├─ figures/                  14 张图（EDA 8 + 路线图 + 甘特图 + 对比/混淆/热力图）
+│   ├─ tables/                   结果表与统计（clean/eda/split_stats、model_comparison、generalization）
+│   ├─ predictions/              三种方法的测试集预测
+│   └─ RESULTS.md                实验结果汇总（报告数字的唯一来源）
+├─ deliverables/                 交给课程的材料
+│   ├─ 第11周-文献与技术路线/     docx + pdf
+│   ├─ 第12周-M1-EDA/             docx + pdf
+│   ├─ 项目管理/                  里程碑达成表、AI 使用声明表
+│   └─ templates/                 课程模板（W11 / M1）
+├─ notebooks/                    项目全流程演示.ipynb（答辩用，已带输出）
 ├─ logs/实验日志.md               每日记录（日期/任务/结果/问题/改进）
-├─ out/RESULTS.md                实验结果汇总（所有报告数字的来源）
 ├─ PROJECT_SPEC.md               唯一口径（数据 / 指标 / 方法 / 环境边界）
 └─ requirements.txt
 ```
