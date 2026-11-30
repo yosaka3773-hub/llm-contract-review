@@ -25,7 +25,7 @@ contract_review/
 │   ├─ raw/                      60 份合同原文 C001.txt ~ C060.txt
 │   └─ processed/                contracts.jsonl、clauses.csv、train.csv、test.csv
 ├─ outputs/                      实验产物（可由脚本重新生成）
-│   ├─ figures/                  14 张图（EDA 8 + 路线图 + 甘特图 + 对比/混淆/热力图）
+│   ├─ figures/                  13 张图（EDA 8 + 路线图 + 甘特图 + 方法对比/混淆矩阵/LOCO 热力图）
 │   ├─ tables/                   结果表与统计（clean/eda/split_stats、model_comparison、generalization）
 │   ├─ predictions/              三种方法的测试集预测
 │   └─ RESULTS.md                实验结果汇总（报告数字的唯一来源）
