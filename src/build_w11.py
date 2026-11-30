@@ -9,9 +9,10 @@ from docx.text.paragraph import Paragraph
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-TPL = r'E:\机器学习\实验五\专业班级-学号-姓名-英文文献清单、阅读笔记与技术路线图（第11周）.docx'
-OUT = r'E:\机器学习\期末大作业\contract_review\docs\计算机2641-261103670106-余林波-文献与技术路线.docx'
-FIG = r'E:\机器学习\期末大作业\contract_review\out\figures\fig4-1_roadmap.png'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.join(ROOT, 'docs', 'templates', 'W11-template.docx')
+OUT = os.path.join(ROOT, 'docs', '计算机2641-261103670106-余林波-文献与技术路线.docx')
+FIG = os.path.join(ROOT, 'out', 'figures', 'fig4-1_roadmap.png')
 
 d = Document(TPL)
 

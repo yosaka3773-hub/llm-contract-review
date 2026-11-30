@@ -10,8 +10,8 @@ from docx.text.paragraph import Paragraph
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = r'E:\机器学习\期末大作业\contract_review'
-TPL = r'E:\机器学习\实验五\专业班级-学号-姓名-M1-EDA（第12周）.docx'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.join(ROOT, 'docs', 'templates', 'M1-template.docx')
 OUT = os.path.join(ROOT, 'docs', '计算机2641-261103670106-余林波-M1-EDA.docx')
 FIG = os.path.join(ROOT, 'out', 'figures')
 
