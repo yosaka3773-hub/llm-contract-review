@@ -10,7 +10,9 @@ from docx.text.paragraph import Paragraph
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
+sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
 TPL = os.path.join(ROOT, 'docs', 'templates', 'M1-template.docx')
 OUT = os.path.join(ROOT, 'docs', '计算机2641-261103670106-余林波-M1-EDA.docx')
 FIG = os.path.join(ROOT, 'out', 'figures')
@@ -129,7 +131,7 @@ C['1.2 数据来源'] = [
 ]
 
 C['1.3 获取方式与数据放置路径'] = [
-    '生成脚本：src/gen_contracts.py，命令为"python src/gen_contracts.py 60"。脚本固定随机种子 '
+    '生成脚本：src/01_数据集/生成合同语料.py，命令为"python src/01_数据集/生成合同语料.py 60"。脚本固定随机种子 '
     '20261116，条款中的金额、天数、比例、地点等用占位符参数化，重复运行时结果完全一致。',
     '数据放置：data/raw/C001.txt～C060.txt 为合同原文（模拟从 PDF 抽取的纯文本）；'
     'data/processed/contracts.jsonl 为结构化合同（含条款与标注）；'
@@ -315,7 +317,7 @@ put_after('3.5 初步清洗建议', build_texts(C35))
 
 C41 = [
     '环境：Python 3.11.7、pandas 2.1.4、matplotlib 3.8.0、seaborn 0.12.2、scikit-learn 1.9.1。'
-    '脚本：src/eda.py（输入 data/processed/clauses.csv，输出 out/figures/ 下 8 张图与 '
+    '脚本：src/02_数据分析/探索性分析EDA.py（输入 data/processed/clauses.csv，输出 out/figures/ 下 8 张图与 '
     'out/eda_stats.json）。分析方法以描述统计（频数、占比、分布）与交叉列联为主，'
     '不做推断性检验（样本量小，检验意义有限）。',
 ]
@@ -426,22 +428,37 @@ C52 = [
 put_after('5.2 对清洗与建模的影响', build_texts(C52))
 
 C61 = [
+    '代码按"做什么"分组成 4 个子文件夹，每个脚本可独立运行，也可由 src/一键复现.py 串起来跑：',
     'contract_review/',
-    '├─ src/            gen_contracts.py（语料生成）、eda.py（EDA）、split_stats.py（划分统计）、'
-    'draw_roadmap.py（技术路线图）、build_w11.py / build_m1.py（文档生成）',
-    '├─ data/raw/       60 份合同原文 txt',
-    '├─ data/processed/ contracts.jsonl、clauses.csv',
-    '├─ out/figures/    EDA 图 8 张 + 技术路线图',
-    '├─ docs/           第 11 周文献与技术路线、M1 EDA 报告',
-    '└─ README.md       运行说明（待补）',
+    '├─ src/',
+    '│   ├─ config.py              统一口径（路径、种子、类别清单、规模校验）',
+    '│   ├─ 一键复现.py            按依赖顺序跑完全部脚本',
+    '│   ├─ 01_数据集/',
+    '│   │   ├─ 生成合同语料.py     生成 60 份仿真实合同与条款级标注',
+    '│   │   └─ 划分与口径统计.py   按合同分层划分 + 交叉指标',
+    '│   ├─ 02_数据分析/',
+    '│   │   ├─ 探索性分析EDA.py    EDA 统计与 8 张图（输出 eda_stats.json）',
+    '│   │   └─ 项目全流程演示.ipynb 分步演示（Notebook，便于答辩）',
+    '│   ├─ 03_可视化/',
+    '│   │   └─ 画技术路线图.py     生成图4-1（M1—M7）',
+    '│   └─ 04_文档/',
+    '│       ├─ 生成第11周文档.py   填模板生成文献与技术路线文档',
+    '│       ├─ 生成M1文档.py       填模板生成 M1-EDA 报告',
+    '│       └─ 导出PDF.py          可选：调用 Word 导出 PDF',
+    '├─ data/raw/                  60 份合同原文 txt',
+    '├─ data/processed/            contracts.jsonl、clauses.csv',
+    '├─ out/figures/               EDA 图 8 张 + 技术路线图',
+    '├─ docs/                      交付文档（docx + pdf）与 templates/ 模板',
+    '├─ PROJECT_SPEC.md            唯一口径（数据/指标/方法/边界）',
+    '└─ README.md                  运行说明',
 ]
 put_after('6.1 代码仓库结构', build_texts(C61))
 
 C62 = [
-    'src/eda.py 的处理流程：读 clauses.csv → 计算总体统计（合同数、条款数、风险占比、字数分布）'
+    'src/02_数据分析/探索性分析EDA.py 的处理流程：读 clauses.csv → 计算总体统计（合同数、条款数、风险占比、字数分布）'
     '→ 数据质量检查（缺失、重复、超短/超长）→ 画 8 张图 → 输出 eda_stats.json 与 eda_summary.md。'
     '所有数字与图都由脚本生成，报告中的数字可直接对账。',
-    'src/split_stats.py：按合同分层划分训练/测试集，输出各集合的条款数、风险数、'
+    'src/01_数据集/划分与口径统计.py：按合同分层划分训练/测试集，输出各集合的条款数、风险数、'
     '风险率与类别-风险交叉指标，用于 2.2 与 4.5 节。',
 ]
 put_after('6.2 EDA脚本说明', build_texts(C62))
@@ -449,15 +466,16 @@ put_after('6.2 EDA脚本说明', build_texts(C62))
 C63 = [
     '环境：Windows 11 + Python 3.11.7；依赖 pandas 2.1.4、numpy 1.26.4、matplotlib 3.8.0、'
     'seaborn 0.12.2、scikit-learn 1.9.1（见 requirements.txt，待补）。',
-    '复现步骤：① 进入 contract_review 目录；② python src/gen_contracts.py 60 生成语料；'
-    '③ python src/eda.py 生成图与统计；④ python src/split_stats.py 生成划分统计。'
+    '复现步骤：① 进入 contract_review 目录并 pip install -r requirements.txt；'
+    '② python src/一键复现.py 一条命令跑完（语料 → EDA → 划分统计 → 路线图 → 两份文档）；'
+    '③ python src/一键复现.py --check 校验数据规模口径；④ 需要 PDF 时再跑 src/04_文档/导出PDF.py（需 Word）。'
     '两次运行的统计结果应完全一致（随机种子固定）。',
 ]
 put_after('6.3 运行环境与复现步骤', build_texts(C63))
 
 C64 = [
-    '本周提交记录（git log）：',
-    '231345e  feat: 初始化合同审核项目，生成60份仿真实合同语料与条款级标注',
+    '本周提交记录（完整记录见仓库 git log，截至本稿 7 次提交，覆盖语料生成、EDA、文档生成、'
+    '结构重构四次主要变更）：',
     '实验日志（每日）：11-30 完成选题（6 号）与技术路线图初稿；12-01 完成语料生成脚本（第一版'
     '重复率 90.9%）→ 参数化改造后降到 10.6%；同日完成 EDA 脚本与 8 张图、M1 报告。',
     '执行偏差：本周无偏差。需要说明的是"数据自建"属于被动选择（无公开中文标注集），'
@@ -477,8 +495,8 @@ put_after('6.5 AI使用声明', build_texts(C65))
 
 C71 = [
     '① 本文档（M1 EDA 报告，.docx）；② 数据字典（本文档 2.4 节两张表，可另存 xlsx）；'
-    '③ EDA 脚本 src/eda.py、src/split_stats.py；④ 图表 8 张（out/figures/）；'
-    '⑤ 语料生成脚本 src/gen_contracts.py（可复现）。',
+    '③ EDA 脚本 src/02_数据分析/探索性分析EDA.py、划分脚本 src/01_数据集/划分与口径统计.py；④ 图表 8 张（out/figures/）；'
+    '⑤ 语料生成脚本 src/01_数据集/生成合同语料.py（可复现）。',
 ]
 put_after('7.1 提交物清单核对', build_texts(C71))
 

@@ -20,7 +20,9 @@ sns.set_style('whitegrid')
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
+sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
 PROC = os.path.join(ROOT, 'data', 'processed')
 FIG = os.path.join(ROOT, 'out', 'figures')
 os.makedirs(FIG, exist_ok=True)

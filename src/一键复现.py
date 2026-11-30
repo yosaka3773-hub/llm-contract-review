@@ -6,17 +6,19 @@
 """
 import os, sys, subprocess
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 PY = sys.executable
 
 STEPS = [
-    ('生成语料', 'src/gen_contracts.py', ['60']),
-    ('EDA 与图表', 'src/eda.py', []),
-    ('划分与交叉统计', 'src/split_stats.py', []),
-    ('技术路线图', 'src/draw_roadmap.py', []),
-    ('第11周文档', 'src/build_w11.py', []),
-    ('M1-EDA 文档', 'src/build_m1.py', []),
+    ('生成合同语料', 'src/01_数据集/生成合同语料.py', ['60']),
+    ('探索性分析 EDA', 'src/02_数据分析/探索性分析EDA.py', []),
+    ('划分与口径统计', 'src/01_数据集/划分与口径统计.py', []),
+    ('技术路线图', 'src/03_可视化/画技术路线图.py', []),
+    ('第11周文档', 'src/04_文档/生成第11周文档.py', []),
+    ('M1-EDA 文档', 'src/04_文档/生成M1文档.py', []),
 ]
+OPTIONAL = [('导出 PDF（需 Word）', 'src/04_文档/导出PDF.py', [])]
 
 def main():
     if '--check' in sys.argv:

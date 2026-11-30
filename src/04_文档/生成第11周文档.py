@@ -9,7 +9,9 @@ from docx.text.paragraph import Paragraph
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
+sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
 TPL = os.path.join(ROOT, 'docs', 'templates', 'W11-template.docx')
 OUT = os.path.join(ROOT, 'docs', '计算机2641-261103670106-余林波-文献与技术路线.docx')
 FIG = os.path.join(ROOT, 'out', 'figures', 'fig4-1_roadmap.png')
@@ -209,7 +211,7 @@ SEC4 = {
         '数据来源：题目允许仿照真实合同生成。公开的中文合同风险标注数据几乎没有，因此用脚本按'
         '《民法典》合同编的常见条款结构生成 60 份中文合同，覆盖采购、服务、工程、租赁、保密五类，'
         '共 578 条条款，其中风险条款 193 条（33.4%）。',
-        '生成脚本 src/gen_contracts.py 固定随机种子 20261116，可完全复现；条款文本中的金额、天数、'
+        '生成脚本 src/01_数据集/生成合同语料.py 固定随机种子 20261116，可完全复现；条款文本中的金额、天数、'
         '比例、地点等用占位符参数化，避免"一份模板反复复用"导致的高重复率（第一版重复率 90.9%，'
         '参数化后降到 10.6%，唯一文本 517 条）。',
         '预处理初步方案（第 12 周 M2 落地）：① 去页眉页脚与签章行；② 按"第X条 标题"正则切分条款，'

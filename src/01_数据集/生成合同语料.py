@@ -25,7 +25,9 @@ from collections import Counter
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
+sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
 RAW = os.path.join(ROOT, 'data', 'raw')
 PROC = os.path.join(ROOT, 'data', 'processed')
 for p in (RAW, PROC):

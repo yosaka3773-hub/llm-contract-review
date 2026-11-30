@@ -8,7 +8,9 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))          # 项目根目录
+sys.path.insert(0, os.path.join(ROOT, 'src'))          # 以便 import config
 PROC = os.path.join(ROOT, 'data', 'processed')
 cl = pd.read_csv(os.path.join(PROC, 'clauses.csv'))
 doc_ids = sorted(cl['doc_id'].unique())

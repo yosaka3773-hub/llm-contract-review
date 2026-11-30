@@ -1,58 +1,87 @@
 # 大语言模型合同审核（机器学习实验 期末综合实践 · 第 6 题）
 
+用大语言模型识别中文商务合同的**条款级风险**：输入合同文本，输出「条款编号 / 条款类型 / 是否风险 /
+风险类型 / 风险等级 / 判定理由」。
+
+- 数据：60 份仿真实中文合同、578 条条款、193 条风险条款（33.4%）
+- 口径以 [`PROJECT_SPEC.md`](PROJECT_SPEC.md) 为准，代码里由 `src/config.py` 自动校验
+
 ## 目录结构
+
+代码按"做什么"分组，每个脚本都能单独运行：
+
 ```
 contract_review/
 ├─ src/
-│   ├─ gen_contracts.py   生成 60 份仿真实中文合同（固定随机种子，可复现）
-│   ├─ eda.py             数据探索性分析，输出 8 张图与统计 json
-│   ├─ split_stats.py     按合同分层划分训练/测试集，输出划分与交叉统计
-│   ├─ draw_roadmap.py    绘制技术路线图（M1—M7）
-│   ├─ build_w11.py       生成第 11 周文献与技术路线文档
-│   └─ build_m1.py        生成第 12 周 M1-EDA 文档
-├─ data/raw/              合同原文 C001.txt ~ C060.txt
-├─ data/processed/        contracts.jsonl（结构化）、clauses.csv（条款级平表）
-├─ out/figures/           EDA 图表 + 技术路线图
-├─ out/*.json             eda_stats.json、split_stats.json
-└─ docs/                  Word/PDF 交付文档
+│   ├─ config.py                 统一口径：路径、种子、类别清单、规模校验
+│   ├─ 一键复现.py                按依赖顺序跑完全部脚本
+│   ├─ 01_数据集/
+│   │   ├─ 生成合同语料.py         生成 60 份合同与条款级标注（种子 20261116）
+│   │   └─ 划分与口径统计.py       按合同 8:2 分层划分 + 交叉指标
+│   ├─ 02_数据分析/
+│   │   ├─ 探索性分析EDA.py        EDA 统计与 8 张图 → out/eda_stats.json
+│   │   └─ 项目全流程演示.ipynb    Notebook 分步演示（答辩用，已带输出）
+│   ├─ 03_可视化/
+│   │   └─ 画技术路线图.py         生成图4-1（含 M1—M7 里程碑）
+│   └─ 04_文档/
+│       ├─ 生成第11周文档.py       填模板 → 文献与技术路线.docx
+│       ├─ 生成M1文档.py           填模板 → M1-EDA.docx
+│       └─ 导出PDF.py              可选：调 Word 导出 PDF
+├─ data/raw/                     60 份合同原文 C001.txt ~ C060.txt
+├─ data/processed/               contracts.jsonl、clauses.csv
+├─ out/figures/                  EDA 图 8 张 + 技术路线图
+├─ out/*.json                    eda_stats.json、split_stats.json
+├─ docs/                         交付文档（docx + pdf）与 templates/ 模板
+├─ PROJECT_SPEC.md               唯一口径（数据 / 指标 / 方法 / 环境边界）
+└─ requirements.txt
 ```
 
 ## 环境
-- Windows 11，Python 3.11.7
-- pandas 2.1.4、numpy 1.26.4、matplotlib 3.8.0、seaborn 0.12.2、scikit-learn 1.9.1
-- 中文绘图字体：Microsoft YaHei（Windows 自带）
 
-## 复现步骤
+- Windows 11，Python 3.11.7（Anaconda）
+- pandas 2.1.4、numpy 1.26.4、scikit-learn 1.9.1、matplotlib 3.8.0、seaborn 0.12.2、
+  jieba 0.42.1、python-docx 1.2.0、jupyter/nbformat（跑 notebook 用）
+- 绘图中文依赖 Microsoft YaHei（Windows 自带；其他平台会回退 SimHei）
 
-一条命令跑完全部（推荐）：
+## 复现
 
 ```bash
 pip install -r requirements.txt
-python reproduce.py        # 生成语料 → EDA 图 → 划分统计 → 路线图 → 两份文档
-python src/export_pdf.py   # 可选：导出 PDF（需要本机装 Word）
-python reproduce.py --check   # 校验数据规模是否符合口径（应输出 PASS）
+python src/一键复现.py          # 语料 → EDA 图 → 划分统计 → 路线图 → 两份文档
+python src/一键复现.py --check  # 只做口径校验，应输出 PASS
+python src/04_文档/导出PDF.py   # 可选：需要本机装 Word
 ```
 
-分步等价于：
+单独跑某一步：
+
 ```bash
-python src/gen_contracts.py 60   # 1. 生成语料（约 1 秒）
-python src/eda.py                # 2. EDA 与 8 张图
-python src/split_stats.py        # 3. 划分与交叉统计
-python src/draw_roadmap.py       # 4. 技术路线图
-python src/build_w11.py          # 5. 第 11 周文档（模板在 docs/templates/）
-python src/build_m1.py           # 6. M1-EDA 文档
+python src/01_数据集/生成合同语料.py 60
+python src/02_数据分析/探索性分析EDA.py
+python src/01_数据集/划分与口径统计.py
+python src/03_可视化/画技术路线图.py
+python src/04_文档/生成第11周文档.py
+python src/04_文档/生成M1文档.py
 ```
 
-**复现性说明**
-- 随机种子固定（20261116 / 划分 42），重跑后 `data/`、`out/*.json`、`out/figures/` 与仓库内版本逐字节一致；
-  只有 docx 的元数据（生成时间）会变，正文内容不变。
-- 文档模板已随仓库提供（`docs/templates/`），不需要额外的本地文件。
-- Word 导出 PDF 是可选步骤，缺 Office 时跳过，不影响交付物。
-- 口径以 `PROJECT_SPEC.md` 为准，`src/config.py` 可自动校验。
+## 复现性说明
 
-## 数据说明
-- 60 份合同、578 条条款，其中风险条款 193 条（33.4%）
-- 条款级字段：doc_id、contract_type、clause_id、clause_no、heading、category、text、
-  char_len、risk_level、risk_type、is_risk
-- **已知限制**：风险类型由条款类别唯一决定（生成规则所致），建模时不得把 category 作为特征，
-  否则等于标签泄漏；详见 docs 中 M1 报告 3.4 / 4.4 节
+- 随机种子固定（数据 20261116 / 划分 42）。实测：删净全部产物后重跑，`data/`、`out/*.json`、
+  `out/figures/` 与仓库内版本**逐字节一致**；只有 docx 的元数据（生成时间）会变，正文不变。
+- 文档模板随仓库提供（`docs/templates/`），不依赖仓库外的文件。
+- PDF 导出是可选步骤，没装 Office 时跳过，不影响 Word 交付。
+
+## 数据说明与已知限制
+
+- 条款级字段：`doc_id、contract_type、clause_id、clause_no、heading、category、text、
+  char_len、risk_level、risk_type、is_risk`
+- 划分：训练 48 份 / 462 条（风险 154，33.33%），测试 12 份 / 116 条（风险 39，33.62%）
+- **已知泄漏**：风险类型由条款类别唯一决定（生成规则所致）。建模输入只能是 `text`，
+  禁止把 `category / heading / doc_id` 当特征，否则风险识别会"100% 正确"但毫无意义。
+  详见 M1 报告 3.4 / 4.4 节。
+
+## 文档
+
+| 周次 | 文件 |
+|---|---|
+| 第 11 周 | `docs/计算机2641-261103670106-余林波-文献与技术路线.docx` / `.pdf` |
+| 第 12 周（M1） | `docs/计算机2641-261103670106-余林波-M1-EDA.docx` / `.pdf` |
