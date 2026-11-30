@@ -1,0 +1,67 @@
+# -*- coding: utf-8 -*-
+"""项目公共配置：所有脚本统一从这里取路径、种子、类别清单，避免各写一套导致口径漂移。
+
+用法：
+    from config import (ROOT, DATA_PROC, OUT, FIG, RANDOM_SEED,
+                        CLAUSE_CATEGORIES, RISK_TYPES, FEATURE_FIELD)
+"""
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_RAW = os.path.join(ROOT, 'data', 'raw')
+DATA_PROC = os.path.join(ROOT, 'data', 'processed')
+OUT = os.path.join(ROOT, 'out')
+FIG = os.path.join(OUT, 'figures')
+DOCS = os.path.join(ROOT, 'docs')
+
+CLAUSES_CSV = os.path.join(DATA_PROC, 'clauses.csv')
+CONTRACTS_JSONL = os.path.join(DATA_PROC, 'contracts.jsonl')
+
+# 数据生成种子：改它等于换数据，必须重跑 gen_contracts → eda → split_stats → 文档
+RANDOM_SEED = 20261116
+# 划分参数：按合同分层
+TEST_SIZE = 0.2
+SPLIT_SEED = 42
+
+# 唯一允许作为模型输入的文本字段（禁止 category/heading/doc_id/clause_no，见 PROJECT_SPEC.md §1）
+FEATURE_FIELD = 'text'
+LABEL_RISK = 'is_risk'
+
+CLAUSE_CATEGORIES = [
+    '标的与范围', '价款与支付', '交付与验收', '质量与保证', '违约责任',
+    '保密条款', '知识产权', '争议解决', '合同变更与解除', '其他约定',
+]
+
+RISK_TYPES = [
+    '付款风险', '违约风险', '保密风险', '知识产权风险', '争议解决风险',
+    '范围与责任风险', '责任限制风险', '单方解除风险', '交付验收风险', '解释权风险',
+]
+
+RISK_LEVEL_NAME = {0: '无', 1: '中', 2: '高'}
+
+# 口径数字（与 out/*.json 对账；文档引用这些，不要手抄）
+EXPECTED = {
+    'n_docs': 60,
+    'n_clauses': 578,
+    'n_risk': 193,
+    'risk_ratio': 0.334,
+    'train_docs': 48,
+    'test_docs': 12,
+    'train_clauses': 462,
+    'test_clauses': 116,
+}
+
+
+def check(expected=None):
+    """校验 clauses.csv 的规模是否与口径一致，防止改了数据但没同步文档。"""
+    import pandas as pd
+    exp = expected or EXPECTED
+    df = pd.read_csv(CLAUSES_CSV)
+    got = {
+        'n_docs': df['doc_id'].nunique(),
+        'n_clauses': len(df),
+        'n_risk': int(df['is_risk'].sum()),
+    }
+    ok = all(got[k] == exp[k] for k in got)
+    print('数据规模校验:', 'PASS' if ok else 'FAIL', got, '期望', {k: exp[k] for k in got})
+    return ok
