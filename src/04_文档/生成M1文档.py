@@ -452,37 +452,61 @@ C52 = [
 put_after('5.2 对清洗与建模的影响', build_texts(C52))
 
 C61 = [
-    '代码按"做什么"分组；产物按"能不能重新生成"分开：data 是输入，outputs 是可再生产物，'
-    'deliverables 是要交给课程的材料。',
     'contract_review/',
-    '├─ src/                          代码（按功能分 5 组）',
-    '│   ├─ config.py                 统一口径：路径、种子、类别清单、规模校验',
-    '│   ├─ 一键复现.py               入口，按依赖顺序跑完全部',
-    '│   ├─ 01_数据集/                生成合同语料.py、清洗与切分校验.py、划分与口径统计.py',
-    '│   ├─ 02_数据分析/              探索性分析EDA.py',
-    '│   ├─ 03_可视化/                画技术路线图.py、画甘特图.py',
-    '│   ├─ 04_文档/                  生成第11周文档.py、生成M1文档.py、导出PDF.py',
-    '│   └─ 05_模型/                  common_eval.py、01_规则基线.py、02_TFIDF线性.py、',
-    '│                                03_检索式kNN.py、04_汇总对比.py、05_跨类别泛化.py',
+    '├─ src/',
+    '│   ├─ config.py',
+    '│   ├─ 一键复现.py',
+    '│   ├─ 01_数据集/',
+    '│   │   ├─ 生成合同语料.py',
+    '│   │   ├─ 清洗与切分校验.py',
+    '│   │   └─ 划分与口径统计.py',
+    '│   ├─ 02_数据分析/',
+    '│   │   └─ 探索性分析EDA.py',
+    '│   ├─ 03_可视化/',
+    '│   │   ├─ 画技术路线图.py',
+    '│   │   └─ 画甘特图.py',
+    '│   ├─ 04_文档/',
+    '│   │   ├─ 生成第11周文档.py',
+    '│   │   ├─ 生成M1文档.py',
+    '│   │   ├─ 导出数据字典.py',
+    '│   │   └─ 导出PDF.py',
+    '│   └─ 05_模型/',
+    '│       ├─ common_eval.py',
+    '│       ├─ 01_规则基线.py',
+    '│       ├─ 02_TFIDF线性.py',
+    '│       ├─ 03_检索式kNN.py',
+    '│       ├─ 04_汇总对比.py',
+    '│       └─ 05_跨类别泛化.py',
     '├─ data/',
-    '│   ├─ raw/                      60 份合同原文 txt',
-    '│   └─ processed/                contracts.jsonl、clauses.csv、train.csv、test.csv',
-    '├─ outputs/                      实验产物（可由脚本重新生成）',
-    '│   ├─ figures/                  13 张图（EDA 8 张 + 路线图 + 甘特图 + 方法对比/混淆矩阵/LOCO 热力图）',
-    '│   ├─ tables/                   结果表与统计 json',
-    '│   ├─ predictions/              三种方法的测试集预测',
-    '│   └─ RESULTS.md                实验结果汇总（报告数字的唯一来源）',
-    '├─ deliverables/                 交给课程的材料（只放要交的）',
-    '│   ├─ 第11周-文献与技术路线/     docx + pdf',
-    '│   ├─ 第12周-M1-EDA/             docx + pdf',
-    '│   └─ 项目管理/                  里程碑达成表、AI 使用声明表',
-    '├─ assets/templates/              课程模板副本（构建文档用，不是交付物）',
-    '├─ notebooks/项目全流程演示.ipynb 分步演示（答辩用）',
-    '├─ logs/实验日志.md               每日记录（日期/任务/结果/问题/改进）',
-    '├─ PROJECT_SPEC.md               唯一口径（数据/指标/方法/环境边界）',
-    '└─ README.md                     运行说明',
+    '│   ├─ raw/',
+    '│   └─ processed/',
+    '├─ outputs/',
+    '│   ├─ figures/',
+    '│   ├─ tables/',
+    '│   ├─ predictions/',
+    '│   └─ RESULTS.md',
+    '├─ deliverables/',
+    '│   ├─ 第11周-文献与技术路线/',
+    '│   ├─ 第12周-M1-EDA/',
+    '│   └─ 项目管理/',
+    '├─ assets/',
+    '│   └─ templates/',
+    '├─ notebooks/',
+    '├─ logs/',
+    '├─ PROJECT_SPEC.md',
+    '├─ README.md',
+    '└─ requirements.txt',
 ]
-put_after('6.1 代码仓库结构', build_texts(C61))
+def build_tree(anchor):
+    """目录树：不缩进、单倍行距、段后 0，保持结构紧凑。"""
+    cur = anchor
+    for line in C61:
+        cur = clone_after(cur, line, indent=False, space_after=0)
+        cur.paragraph_format.line_spacing = 1.0
+    return cur
+
+
+put_after('6.1 代码仓库结构', build_tree)
 
 C62 = [
     'src/02_数据分析/探索性分析EDA.py 的处理流程：读 clauses.csv → 计算总体统计（合同数、条款数、风险占比、字数分布）'
