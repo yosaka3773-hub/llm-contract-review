@@ -36,7 +36,7 @@ out = {
     'char_len_normal_mean': round(float(cl.loc[cl['is_risk'] == 0, 'char_len'].mean()), 1),
     'risk_rate_by_category': (cl.groupby('category')['is_risk'].mean().round(3)).to_dict(),
     'risk_type_by_category_purity': None,
-    'note': '本数据中风隖类型由条款类别唯一决定（生成规则所致），建模时不得把真实类别作为输入',
+    'note': '本数据中风险类型由条款类别唯一决定（生成规则所致），建模时不得把真实类别作为输入',
 }
 # 类别 -> 风险类型的对应纯度
 sub = cl[cl['is_risk'] == 1]

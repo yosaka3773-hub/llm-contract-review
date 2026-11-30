@@ -23,16 +23,32 @@ contract_review/
 - 中文绘图字体：Microsoft YaHei（Windows 自带）
 
 ## 复现步骤
+
+一条命令跑完全部（推荐）：
+
 ```bash
-cd contract_review
-python src/gen_contracts.py 60      # 1. 生成语料（约 1 秒）
-python src/eda.py                   # 2. EDA 与 8 张图
-python src/split_stats.py           # 3. 划分与交叉统计
-python src/draw_roadmap.py          # 4. 技术路线图
-python src/build_w11.py             # 5. 第 11 周文档
-python src/build_m1.py              # 6. M1-EDA 文档
+pip install -r requirements.txt
+python reproduce.py        # 生成语料 → EDA 图 → 划分统计 → 路线图 → 两份文档
+python src/export_pdf.py   # 可选：导出 PDF（需要本机装 Word）
+python reproduce.py --check   # 校验数据规模是否符合口径（应输出 PASS）
 ```
-两次运行的统计结果完全一致（随机种子 20261116）。
+
+分步等价于：
+```bash
+python src/gen_contracts.py 60   # 1. 生成语料（约 1 秒）
+python src/eda.py                # 2. EDA 与 8 张图
+python src/split_stats.py        # 3. 划分与交叉统计
+python src/draw_roadmap.py       # 4. 技术路线图
+python src/build_w11.py          # 5. 第 11 周文档（模板在 docs/templates/）
+python src/build_m1.py           # 6. M1-EDA 文档
+```
+
+**复现性说明**
+- 随机种子固定（20261116 / 划分 42），重跑后 `data/`、`out/*.json`、`out/figures/` 与仓库内版本逐字节一致；
+  只有 docx 的元数据（生成时间）会变，正文内容不变。
+- 文档模板已随仓库提供（`docs/templates/`），不需要额外的本地文件。
+- Word 导出 PDF 是可选步骤，缺 Office 时跳过，不影响交付物。
+- 口径以 `PROJECT_SPEC.md` 为准，`src/config.py` 可自动校验。
 
 ## 数据说明
 - 60 份合同、578 条条款，其中风险条款 193 条（33.4%）
