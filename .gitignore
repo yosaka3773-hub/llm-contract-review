@@ -1,7 +1,4 @@
 __pycache__/
 *.pyc
 .venv/
-data/raw/*.txt
-!data/raw/.gitkeep
-out/figures/*.png
-!out/figures/.gitkeep
+~$*

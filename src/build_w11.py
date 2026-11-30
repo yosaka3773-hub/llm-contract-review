@@ -65,8 +65,21 @@ def fill_table(t, rows, size=8.5):
             run.font.name = '宋体'
             run._element.rPr.rFonts.set(qn('w:eastAsia'), '宋体')
 
+WIDTHS_8 = [0.8, 2.0, 0.7, 3.4, 2.0, 1.7, 1.3, 2.7]   # 合计 14.6cm，等于版心宽度
+
+
+def set_widths(t, widths):
+    from docx.shared import Cm as _Cm
+    t.autofit = False
+    for j, w in enumerate(widths):
+        for row in t.rows:
+            row.cells[j].width = _Cm(w)
+
+
 fill_table(d.tables[0], EN)
 fill_table(d.tables[1], zh)
+for _t in (d.tables[0], d.tables[1]):
+    set_widths(_t, WIDTHS_8)
 
 # ---------------- 阅读笔记：按 2.1/2.2/2.3 顺序替换提示段 ----------------
 NOTES = {
