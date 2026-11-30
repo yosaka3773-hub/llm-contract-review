@@ -1,0 +1,67 @@
+{
+ "split_check": {
+  "documents": 60,
+  "mismatch": [],
+  "note": "按\"第X条\"正则切分的条数与 clauses.csv 逐份一致"
+ },
+ "filter_short": {
+  "before": 578,
+  "after": 578,
+  "removed": 0
+ },
+ "label_norm": {
+  "risk_type_none": 385,
+  "risk_type_classes": [
+   "争议解决风险",
+   "交付验收风险",
+   "付款风险",
+   "保密风险",
+   "单方解除风险",
+   "无",
+   "知识产权风险",
+   "范围与责任风险",
+   "解释权风险",
+   "责任限制风险",
+   "违约风险"
+  ]
+ },
+ "dedup": {
+  "train_before": 462,
+  "train_after": 426,
+  "removed": 36
+ },
+ "split": {
+  "train_docs": 48,
+  "test_docs": 12,
+  "train_clauses": 426,
+  "test_clauses": 116,
+  "train_risk": 144,
+  "test_risk": 39,
+  "train_risk_ratio": 0.338,
+  "test_risk_ratio": 0.3362,
+  "train_category_dist": {
+   "标的与范围": 46,
+   "合同变更与解除": 45,
+   "质量与保证": 44,
+   "交付与验收": 44,
+   "争议解决": 44,
+   "保密条款": 44,
+   "价款与支付": 43,
+   "其他约定": 41,
+   "知识产权": 39,
+   "违约责任": 36
+  },
+  "test_category_dist": {
+   "价款与支付": 12,
+   "标的与范围": 12,
+   "质量与保证": 12,
+   "争议解决": 12,
+   "交付与验收": 12,
+   "违约责任": 12,
+   "合同变更与解除": 11,
+   "保密条款": 11,
+   "知识产权": 11,
+   "其他约定": 11
+  }
+ }
+}

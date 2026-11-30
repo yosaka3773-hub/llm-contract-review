@@ -1,0 +1,31 @@
+{
+ "method": "A 规则基线",
+ "task1_category": {
+  "macro_f1": 0.6923,
+  "weighted_f1": 0.6913,
+  "accuracy": 0.681
+ },
+ "task2_risk": {
+  "accuracy": 0.9914,
+  "precision": 0.975,
+  "recall": 1.0,
+  "f1": 0.9873,
+  "auc": null,
+  "tn_fn_tp_fp": {
+   "tn": 76,
+   "fp": 1,
+   "fn": 0,
+   "tp": 39
+  }
+ },
+ "task2b_risk_type": {
+  "macro_f1": 0.9864,
+  "weighted_f1": 0.992,
+  "accuracy": 0.9914
+ },
+ "diag": {
+  "test_n": 116,
+  "category_covered": 110,
+  "risk_keyword_hit": 40
+ }
+}

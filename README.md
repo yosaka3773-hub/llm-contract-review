@@ -22,16 +22,27 @@ contract_review/
 │   │   ├─ 探索性分析EDA.py        EDA 统计与 8 张图 → out/eda_stats.json
 │   │   └─ 项目全流程演示.ipynb    Notebook 分步演示（答辩用，已带输出）
 │   ├─ 03_可视化/
-│   │   └─ 画技术路线图.py         生成图4-1（含 M1—M7 里程碑）
-│   └─ 04_文档/
-│       ├─ 生成第11周文档.py       填模板 → 文献与技术路线.docx
-│       ├─ 生成M1文档.py           填模板 → M1-EDA.docx
-│       └─ 导出PDF.py              可选：调 Word 导出 PDF
+│   │   ├─ 画技术路线图.py         生成图4-1（含 M1—M7 里程碑）
+│   │   └─ 画甘特图.py             甘特图（计划 vs 实际）
+│   ├─ 04_文档/
+│   │   ├─ 生成第11周文档.py       填模板 → 文献与技术路线.docx
+│   │   ├─ 生成M1文档.py           填模板 → M1-EDA.docx
+│   │   └─ 导出PDF.py              可选：调 Word 导出 PDF
+│   └─ 05_模型/
+│       ├─ common_eval.py         评测公共函数（同一测试集、同一指标）
+│       ├─ 01_规则基线.py          A：正则 + 关键词 + 规则表
+│       ├─ 02_TFIDF线性.py         B：TF-IDF(char n-gram) + 逻辑回归 / 线性 SVM
+│       ├─ 03_检索式kNN.py         C1：TF-IDF 余弦 + k 近邻投票
+│       ├─ 04_汇总对比.py          对比表 + 指标柱状图 + 混淆矩阵
+│       └─ 05_跨类别泛化.py        留一类别交叉验证（LOCO）
 ├─ data/raw/                     60 份合同原文 C001.txt ~ C060.txt
 ├─ data/processed/               contracts.jsonl、clauses.csv
 ├─ out/figures/                  EDA 图 8 张 + 技术路线图
 ├─ out/*.json                    eda_stats.json、split_stats.json
 ├─ docs/                         交付文档（docx + pdf）与 templates/ 模板
+├─ docs/项目管理/                 甘特图、里程碑达成表、AI 使用声明表
+├─ logs/实验日志.md               每日记录（日期/任务/结果/问题/改进）
+├─ out/RESULTS.md                实验结果汇总（所有报告数字的来源）
 ├─ PROJECT_SPEC.md               唯一口径（数据 / 指标 / 方法 / 环境边界）
 └─ requirements.txt
 ```
@@ -48,6 +59,9 @@ contract_review/
 ```bash
 pip install -r requirements.txt
 python src/一键复现.py          # 语料 → EDA 图 → 划分统计 → 路线图 → 两份文档
+# 模型实验（按顺序）
+python src/05_模型/01_规则基线.py && python src/05_模型/02_TFIDF线性.py && python src/05_模型/03_检索式kNN.py
+python src/05_模型/04_汇总对比.py && python src/05_模型/05_跨类别泛化.py
 python src/一键复现.py --check  # 只做口径校验，应输出 PASS
 python src/04_文档/导出PDF.py   # 可选：需要本机装 Word
 ```
