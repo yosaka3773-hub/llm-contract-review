@@ -1,16 +1,72 @@
 {
+ "raw": {
+  "clauses": 578,
+  "risk": 193,
+  "risk_ratio": 0.3339,
+  "risk_level": {
+   "0": 385,
+   "1": 141,
+   "2": 52
+  },
+  "category": {
+   "价款与支付": 60,
+   "标的与范围": 60,
+   "交付与验收": 60,
+   "争议解决": 60,
+   "违约责任": 60,
+   "合同变更与解除": 57,
+   "质量与保证": 57,
+   "保密条款": 57,
+   "其他约定": 55,
+   "知识产权": 52
+  }
+ },
+ "structure": {
+  "missing": {
+   "doc_id": 0,
+   "contract_type": 0,
+   "clause_id": 0,
+   "clause_no": 0,
+   "heading": 0,
+   "category": 0,
+   "text": 0,
+   "char_len": 0,
+   "risk_level": 0,
+   "risk_type": 385,
+   "is_risk": 0
+  },
+  "empty_str": {
+   "doc_id": 0,
+   "contract_type": 0,
+   "clause_id": 0,
+   "clause_no": 0,
+   "heading": 0,
+   "category": 0,
+   "text": 0,
+   "char_len": 0,
+   "risk_level": 0,
+   "risk_type": 0,
+   "is_risk": 0
+  },
+  "risk_type_null": 385,
+  "bad_is_risk": 0,
+  "bad_risk_level": 0,
+  "dup_clause_id": 0,
+  "text_odd_chars": {
+   "tab": 0,
+   "ideographic_space": 0,
+   "double_space": 0,
+   "no_chinese": 0
+  },
+  "n_docs": 60
+ },
  "split_check": {
   "documents": 60,
   "mismatch": [],
   "note": "按\"第X条\"正则切分的条数与 clauses.csv 逐份一致"
  },
- "filter_short": {
-  "before": 578,
-  "after": 578,
-  "removed": 0
- },
  "label_norm": {
-  "risk_type_none": 385,
+  "risk_type_filled": 385,
   "risk_type_classes": [
    "争议解决风险",
    "交付验收风险",
@@ -23,6 +79,19 @@
    "解释权风险",
    "责任限制风险",
    "违约风险"
+  ],
+  "is_risk_vs_risk_type_mismatch": 0
+ },
+ "filter_short": {
+  "min_len": 20,
+  "max_len": 300,
+  "before": 578,
+  "after": 578,
+  "removed": 0,
+  "removed_ids": [],
+  "borderline_kept": [
+   "C019-07",
+   "C044-04"
   ]
  },
  "dedup": {
@@ -62,6 +131,90 @@
    "保密条款": 11,
    "知识产权": 11,
    "其他约定": 11
+  },
+  "train_risk_level": {
+   "0": 282,
+   "1": 104,
+   "2": 40
   }
+ },
+ "split_params": {
+  "test_size": 0.2,
+  "seed": 42,
+  "train_docs": 48,
+  "test_docs": 12
+ },
+ "clean_compare": {
+  "train_before": 462,
+  "train_after": 426,
+  "removed": 36,
+  "train_risk_before": 154,
+  "train_risk_after": 144,
+  "train_risk_ratio_before": 0.3333,
+  "train_risk_ratio_after": 0.338,
+  "by_category": [
+   {
+    "category": "标的与范围",
+    "train_before": 48,
+    "train_after": 46,
+    "test": 12
+   },
+   {
+    "category": "价款与支付",
+    "train_before": 48,
+    "train_after": 43,
+    "test": 12
+   },
+   {
+    "category": "交付与验收",
+    "train_before": 48,
+    "train_after": 44,
+    "test": 12
+   },
+   {
+    "category": "质量与保证",
+    "train_before": 45,
+    "train_after": 44,
+    "test": 12
+   },
+   {
+    "category": "违约责任",
+    "train_before": 48,
+    "train_after": 36,
+    "test": 12
+   },
+   {
+    "category": "保密条款",
+    "train_before": 46,
+    "train_after": 44,
+    "test": 11
+   },
+   {
+    "category": "知识产权",
+    "train_before": 41,
+    "train_after": 39,
+    "test": 11
+   },
+   {
+    "category": "争议解决",
+    "train_before": 48,
+    "train_after": 44,
+    "test": 12
+   },
+   {
+    "category": "合同变更与解除",
+    "train_before": 46,
+    "train_after": 45,
+    "test": 11
+   },
+   {
+    "category": "其他约定",
+    "train_before": 44,
+    "train_after": 41,
+    "test": 11
+   }
+  ],
+  "test_clauses": 116,
+  "test_risk": 39
  }
 }
