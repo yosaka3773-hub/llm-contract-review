@@ -40,9 +40,9 @@
 
 | 编号 | 方法 | 依赖 | 状态 |
 |---|---|---|---|
-| A | 规则基线（正则 + 关键词 + 规则表） | 纯 Python | 第 13 周实现 |
-| B | TF-IDF + 逻辑回归 / 线性 SVM | scikit-learn | 第 13 周实现 |
-| C1 | 检索式审核（TF-IDF 余弦 + k 近邻投票，RAG 的检索环节） | scikit-learn | 第 13 周实现 |
+| A | 规则基线（正则 + 关键词 + 规则表） | 纯 Python | 第 12 周已作为 M2 基线复现 |
+| B | TF-IDF + 逻辑回归 / 线性 SVM | scikit-learn | 第 12 周已作为 M2 基线复现 |
+| C1 | 检索式审核（TF-IDF 余弦 + k 近邻投票，RAG 的检索环节） | scikit-learn | 已实现，第 13 周纳入对比 |
 | C2 | 大模型提示词（含检索上下文） | 需 OpenAI 兼容 API 或本地权重 | **可选**，无通路则不启用，绝不虚构结果 |
 
 > 方法数保证 ≥ 3（A、B、C1），符合"至少三种模型或方法对比"的要求；
@@ -60,9 +60,10 @@
 
 ```
 src/          代码：config.py、一键复现.py、01_数据集/、02_数据分析/、03_可视化/、04_文档/、05_模型/
+              其中 05_模型/preprocess.py 是**统一预处理入口**（第 12—14 周共用，禁止各写一套向量化）
 data/         输入：raw/（合同原文）、processed/（jsonl、clauses.csv、train.csv、test.csv）
 outputs/      产物：figures/、tables/、predictions/、RESULTS.md
-deliverables/ 交付：第11周-文献与技术路线/、第12周-M1-EDA/、项目管理/（只放要交的东西）
+deliverables/ 交付：第11周-文献与技术路线/、第12周-M1-EDA/、第12周-M2-数据清洗与基线/、项目管理/
 assets/       素材：templates/（课程模板副本，构建文档用）
 notebooks/    演示：项目全流程演示.ipynb
 logs/         过程：实验日志.md
@@ -79,23 +80,29 @@ logs/         过程：实验日志.md
 
 | 里程碑 | 交付物 | 位置 |
 |---|---|---|
-| W11 | 文献与技术路线 | `docs/计算机2641-261103670106-余林波-文献与技术路线.docx` / `.pdf` |
-| M1 | EDA 报告 + 数据字典 | `docs/计算机2641-261103670106-余林波-M1-EDA.docx` / `.pdf` |
-| — | 图 9 张 | `out/figures/` |
-| — | 统计口径 | `out/eda_stats.json`、`out/split_stats.json` |
+| W11 | 文献与技术路线 | `deliverables/第11周-文献与技术路线/`（docx + pdf） |
+| M1 | EDA 报告 + 数据字典 | `deliverables/第12周-M1-EDA/`（docx + pdf + 数据字典 xlsx） |
+| M2 | 数据清洗与基线复现报告 | `deliverables/第12周-M2-数据清洗与基线/`（docx，16 表 / 6 图） |
+| — | 图 19 张 | `outputs/figures/` |
+| — | 统计与结果 | `outputs/tables/`（clean/eda/split/feature/result/model_comparison/generalization） |
 
 ## 7. 一致性规则（每次改东西前过一遍）
 
 1. 数字只能来自 `out/*.json` 或脚本输出，不许手抄记忆里的值。
-2. 改数据（种子、份数、句库）→ 必须按顺序重跑：`gen_contracts → eda → split_stats → build_w11 → build_m1`，
-   并检查所有文档中的 578 / 193 / 33.4% / 61 / 10.6% / 517 是否同步。
+2. 改数据（种子、份数、句库）→ 必须按顺序重跑：`生成合同语料 → 探索性分析EDA → 划分与口径统计 →
+   清洗与切分校验 → 00_特征工程消融 → 01/02/03 模型 → 画图 → 生成M1/M2文档`，
+   并检查所有文档中的 578 / 193 / 33.4% / 61 / 10.6% / 517 / 426 / 116 是否同步。
 3. 改方法或指标 → 先改本文件，再改文档，最后改代码。
 4. 文档里不写"无法复现"的数字（如"约 30%"），要么精确、要么写范围。
 
 ## 8. 本机环境边界
 
-- 可用：Python 3.11.7、pandas 2.1.4、numpy 1.26.4、scikit-learn 1.9.1、jieba 0.42.1、
-  matplotlib 3.8.0、seaborn 0.12.2、requests 2.31.0
+- 项目建立时（requirements.txt）：Python 3.11.7、pandas 2.1.4、numpy 1.26.4、scikit-learn 1.9.1、
+  matplotlib 3.8.0、seaborn 0.12.2、jieba 0.42.1、python-docx 1.2.0
+- 第 12 周 M2 实测环境（2026-12-06，结果写入 `result_*.json` 的 `env` 字段）：
+  Python 3.12.10、pandas 3.0.6、numpy 2.5.3、scikit-learn 1.9.1、scipy 1.18.1、matplotlib 3.11.2；
+  **该环境未安装 jieba 与 python-docx**——因此特征方案用字符 n-gram（不依赖分词），
+  文档生成另用装了 python-docx 的解释器（Python 3.14），两者互不影响。
 - 不可用（且**不主动安装**）：torch、transformers、openai、sentence-transformers、ollama
 - 硬件：14 核 / 16 GB / RTX 4060 Laptop 8 GB（本项目用不到 GPU）
 - 原则：**实验必须在本机现有依赖内跑通**；需要新依赖时先评估是否会影响用户已有环境
