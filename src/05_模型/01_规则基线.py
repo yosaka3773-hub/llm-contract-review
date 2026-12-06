@@ -7,7 +7,7 @@
 规则来源：本项目 10 类条款的判定口径 + 6 类常见风险表述（预付过高、违约金上不封顶、
 单方解除权、解释权归一方、无范围边界、责任上限过低）。
 """
-import os, re, sys
+import os, re, sys, time
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,6 +72,7 @@ def predict_risk(text):
 
 
 def main():
+    t0 = time.perf_counter()
     train, test = ce.load()
     cats = config.CLAUSE_CATEGORIES
     risk_types = config.RISK_TYPES
@@ -92,6 +93,10 @@ def main():
                'task2b_risk_type': t2b,
                'diag': {'test_n': int(len(test)), 'category_covered': covered,
                         'risk_keyword_hit': int(test['pred_risk'].sum())}}
+    # 运行时间与环境：M2 基线结果表要求记录，脚本自动写入，不手抄
+    payload['runtime_sec'] = round(time.perf_counter() - t0, 3)
+    payload['env'] = ce.env_info()
+    payload['seed'] = config.SPLIT_SEED
     ce.dump('rules', payload)
     ce.save_pred('rules', test, 'pred_risk', test['pred_risk'])
     print('=== A 规则基线 ===')
@@ -101,6 +106,7 @@ def main():
           % (t2['precision'], t2['recall'], t2['f1'], t2['tn_fn_tp_fp']))
     print('T2b 风险类型 macro-F1 %.4f' % t2b['macro_f1'])
     print('诊断：规则判定为风险的 %d 条 / 测试集 %d 条' % (payload['diag']['risk_keyword_hit'], len(test)))
+    print('运行时间：%.3f s（规则无训练过程，主要耗时在读数据与评测）' % payload['runtime_sec'])
 
 
 if __name__ == '__main__':

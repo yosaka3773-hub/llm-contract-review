@@ -40,5 +40,22 @@
   "n_features": 9752,
   "train_n": 426,
   "test_n": 116
- }
+ },
+ "runtime_sec": 0.495,
+ "runtime_detail": {
+  "vectorize_sec": 0.058,
+  "fit_predict_sec": 0.437
+ },
+ "env": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "deps": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.3",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seed": 42
 }

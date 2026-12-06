@@ -27,5 +27,18 @@
   "test_n": 116,
   "category_covered": 110,
   "risk_keyword_hit": 40
- }
+ },
+ "runtime_sec": 0.05,
+ "env": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "deps": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.3",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seed": 42
 }

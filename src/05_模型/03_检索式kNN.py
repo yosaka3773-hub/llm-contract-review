@@ -5,10 +5,9 @@
 这是 RAG 的"检索环节"最小实现——真实的大模型方案会在此基础上再让模型生成判定理由，
 本方法用来回答"只靠检索、不靠生成，能做到什么程度"。
 """
-import os, sys
+import os, sys, time
 import numpy as np
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, 'src'))
 sys.path.insert(0, HERE)
 import config
 import common_eval as ce
+from preprocess import build_vectorizer   # 统一预处理入口（与 02_TFIDF线性.py 共用）
 
 CATS = config.CLAUSE_CATEGORIES
 RISK_TYPES = config.RISK_TYPES
@@ -38,8 +38,9 @@ def knn_predict(vec, Xtr, ytr, Xte, k=K):
 
 
 def main():
+    t0 = time.perf_counter()
     train, test = ce.load()
-    vec = TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 4), min_df=1, sublinear_tf=True)
+    vec = build_vectorizer()
     Xtr = vec.fit_transform(train['text'].values)
     Xte = vec.transform(test['text'].values)
 
@@ -61,12 +62,19 @@ def main():
     ce.save_pred('knn', test, 'pred_risk', pred2)
     ce.save_pred('knn_prob', test, 'prob_risk', np.round(score2, 6))
 
+    # 运行时间与环境：与 01/02 统一记录方式（M2 基线表）
+    result['runtime_sec'] = round(time.perf_counter() - t0, 3)
+    result['env'] = ce.env_info()
+    result['seed'] = config.SPLIT_SEED
+    ce.dump('knn', result)
+
     r1, r2, r3 = result['task1_category'], result['task2_risk'], result['task2b_risk_type']
     print('=== C1 检索式 kNN (k=%d) ===' % K)
     print('T1 条款类型 macro-F1 %.4f | acc %.4f' % (r1['macro_f1'], r1['accuracy']))
     print('T2 风险识别 P %.4f R %.4f F1 %.4f AUC %.4f | %s'
           % (r2['precision'], r2['recall'], r2['f1'], r2['auc'], r2['tn_fn_tp_fp']))
     print('T2b 风险类型 macro-F1 %.4f' % r3['macro_f1'])
+    print('运行时间：%.3f s（含向量化、相似度矩阵与投票）' % result['runtime_sec'])
 
 
 if __name__ == '__main__':

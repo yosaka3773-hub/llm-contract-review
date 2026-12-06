@@ -64,6 +64,24 @@ def save_pred(name, test, col_name, values, out_dir=None):
     return path
 
 
+def env_info():
+    """运行环境（Python / 依赖版本 / 平台），写进 result json 供报告引用。
+
+    输入：无
+    输出：dict —— python、platform、deps（pandas/numpy/scikit-learn/scipy/matplotlib）
+    用途：M2 基线表要求记录运行环境；由脚本自动读取，避免手抄过期版本号。
+    """
+    import platform
+    import importlib.metadata as md
+    deps = {}
+    for p in ('pandas', 'numpy', 'scikit-learn', 'scipy', 'matplotlib'):
+        try:
+            deps[p] = md.version(p)
+        except Exception:
+            deps[p] = None
+    return {'python': sys.version.split()[0], 'platform': platform.platform(), 'deps': deps}
+
+
 def dump(name, payload, out_dir=None):
     out_dir = out_dir or config.TABLES
     path = os.path.join(out_dir, 'result_%s.json' % name)
