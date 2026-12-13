@@ -20,6 +20,8 @@ ASSETS = os.path.join(ROOT, 'assets')                    # 外部素材（课程
 TEMPLATES = os.path.join(ASSETS, 'templates')            # 课程模板，构建文档用
 DOC_W11 = os.path.join(DELIVERABLES, '第11周-文献与技术路线')
 DOC_M1 = os.path.join(DELIVERABLES, '第12周-M1-EDA')
+DOC_M2 = os.path.join(DELIVERABLES, '第12周-M2-数据清洗与基线')
+DOC_M3 = os.path.join(DELIVERABLES, '第13周-M3-模型设计与初步训练')
 DOC_PM = os.path.join(DELIVERABLES, '项目管理')
 
 CLAUSES_CSV = os.path.join(DATA_PROC, 'clauses.csv')

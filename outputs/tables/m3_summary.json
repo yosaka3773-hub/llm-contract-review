@@ -1,0 +1,266 @@
+{
+ "rows": [
+  {
+   "key": "rules",
+   "方法": "A 规则基线（M2）",
+   "模型族": "规则",
+   "参数或模型规模": "—",
+   "T1 条款类型 macro-F1": 0.6923,
+   "T2 精确率": 0.975,
+   "T2 召回率": 1.0,
+   "T2 F1": 0.9873,
+   "T2 AUC": null,
+   "T2b 风险类型 macro-F1": 0.9864,
+   "运行/推理耗时 s": 0.05,
+   "显存 MB": 0,
+   "备注": "无学习，短语匹配",
+   "ΔT2F1 vs 规则": 0.0
+  },
+  {
+   "key": "tfidf",
+   "方法": "B TF-IDF+LR（M2）",
+   "模型族": "线性",
+   "参数或模型规模": "—",
+   "T1 条款类型 macro-F1": 1.0,
+   "T2 精确率": 1.0,
+   "T2 召回率": 1.0,
+   "T2 F1": 1.0,
+   "T2 AUC": 1.0,
+   "T2b 风险类型 macro-F1": 1.0,
+   "运行/推理耗时 s": 0.495,
+   "显存 MB": 0,
+   "备注": "lbfgs 全批优化",
+   "ΔT2F1 vs 规则": 0.0127
+  },
+  {
+   "key": "knn",
+   "方法": "C1 检索式 kNN（M2）",
+   "模型族": "检索",
+   "参数或模型规模": "—",
+   "T1 条款类型 macro-F1": 0.9832,
+   "T2 精确率": 1.0,
+   "T2 召回率": 0.9231,
+   "T2 F1": 0.96,
+   "T2 AUC": 0.999,
+   "T2b 风险类型 macro-F1": 0.893,
+   "运行/推理耗时 s": 0.12,
+   "显存 MB": 0,
+   "备注": "k=5 余弦投票，无参数学习",
+   "ΔT2F1 vs 规则": -0.0273
+  },
+  {
+   "key": "m3_sgd",
+   "方法": "M3-1 SGD 线性（候选一）",
+   "模型族": "线性",
+   "参数或模型规模": 9753,
+   "T1 条款类型 macro-F1": 1.0,
+   "T2 精确率": 1.0,
+   "T2 召回率": 1.0,
+   "T2 F1": 1.0,
+   "T2 AUC": 1.0,
+   "T2b 风险类型 macro-F1": 1.0,
+   "运行/推理耗时 s": 3.06,
+   "显存 MB": 0,
+   "备注": "eta0=0.1 alpha=1e-06，30 轮",
+   "ΔT2F1 vs 规则": 0.0127
+  },
+  {
+   "key": "m3_mlp",
+   "方法": "M3-2 MLP 浅层网络（候选二）",
+   "模型族": "神经网络",
+   "参数或模型规模": 1256705,
+   "T1 条款类型 macro-F1": 1.0,
+   "T2 精确率": 1.0,
+   "T2 召回率": 1.0,
+   "T2 F1": 1.0,
+   "T2 AUC": 1.0,
+   "T2b 风险类型 macro-F1": 1.0,
+   "运行/推理耗时 s": 66.684,
+   "显存 MB": 0,
+   "备注": "hidden=128-64，25 轮",
+   "ΔT2F1 vs 规则": 0.0127
+  },
+  {
+   "key": "m3_llm",
+   "方法": "M3-3 大模型提示词（候选三）",
+   "模型族": "大模型",
+   "参数或模型规模": "—",
+   "T1 条款类型 macro-F1": 1.0,
+   "T2 精确率": 0.8478,
+   "T2 召回率": 1.0,
+   "T2 F1": 0.9176,
+   "T2 AUC": 0.9962,
+   "T2b 风险类型 macro-F1": 0.9237,
+   "运行/推理耗时 s": 111.373,
+   "显存 MB": 0,
+   "备注": "DeepSeek v3，少样本 3 条检索上下文",
+   "ΔT2F1 vs 规则": -0.0697
+  }
+ ],
+ "n_candidates": 3,
+ "protocol_stats": {
+  "n_train": 426,
+  "n_test": 116,
+  "n_fit": 340,
+  "n_dev": 86,
+  "risk_train": 144,
+  "risk_test": 39,
+  "risk_fit": 115,
+  "risk_dev": 29,
+  "rate_train": 0.338,
+  "rate_test": 0.3362,
+  "rate_fit": 0.3382,
+  "rate_dev": 0.3372,
+  "docs_train": 48,
+  "docs_test": 12
+ },
+ "label_noise": {
+  "n_amount_clauses": 9,
+  "n_amount_mismatch": 9,
+  "n_payratio_clauses": 8,
+  "n_payratio_not100": 7,
+  "n_boiler_priority": 77,
+  "note": "生成脚本对\"大写金额/￥数字\"与\"三档付款比例\"分别独立抽样，导致同一句内数值不自洽；风险标签只看是否命中风险模板，未覆盖该维度"
+ },
+ "candidates": [
+  "m3_sgd",
+  "m3_mlp",
+  "m3_llm"
+ ],
+ "prescreen": [
+  {
+   "clf": "LR",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9965,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 77,
+     "fp": 0,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.662,
+   "fit_sec": 0.145,
+   "n_features": 9752
+  },
+  {
+   "clf": "SVM",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9931,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 77,
+     "fp": 0,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.189,
+   "fit_sec": 0.041,
+   "n_features": 9752
+  },
+  {
+   "clf": "DT",
+   "cv_t1_macro_f1": 0.7088,
+   "cv_t2_f1": 0.947,
+   "test_t1_macro_f1": 0.8285,
+   "test_t2": {
+    "accuracy": 0.9569,
+    "precision": 0.9722,
+    "recall": 0.8974,
+    "f1": 0.9333,
+    "auc": 0.9356,
+    "tn_fn_tp_fp": {
+     "tn": 76,
+     "fp": 1,
+     "fn": 4,
+     "tp": 35
+    }
+   },
+   "cv_sec": 0.289,
+   "fit_sec": 0.062,
+   "n_features": 9752
+  },
+  {
+   "clf": "RF",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9897,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 77,
+     "fp": 0,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.747,
+   "fit_sec": 0.192,
+   "n_features": 9752
+  },
+  {
+   "clf": "CNB",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9829,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 0.9914,
+    "precision": 0.975,
+    "recall": 1.0,
+    "f1": 0.9873,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 76,
+     "fp": 1,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.172,
+   "fit_sec": 0.004,
+   "n_features": 9752
+  }
+ ],
+ "prescreen_sec": 5.558,
+ "refusal_rate": {
+  "m3_llm_test": 0.6034,
+  "rules": 0.6552,
+  "tfidf": 0.6638,
+  "knn": 0.6897,
+  "m3_sgd": 0.6638,
+  "m3_mlp": 0.6638,
+  "m3_llm_dev_v1": 0.3721,
+  "m3_llm_dev_v2": 0.6047,
+  "m3_llm_dev_v3": 0.6628
+ },
+ "protocol": "训练集 426 -> 340 训练 / 86 验证（曲线与选超参）；全训练集重训后在测试集 116 条上评一次",
+ "env": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "deps": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.3",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "method": "M3 预实验：5 个分类器选型对照",
+ "rows": [
+  {
+   "clf": "LR",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9965,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 77,
+     "fp": 0,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.662,
+   "fit_sec": 0.145,
+   "n_features": 9752
+  },
+  {
+   "clf": "SVM",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9931,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 77,
+     "fp": 0,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.189,
+   "fit_sec": 0.041,
+   "n_features": 9752
+  },
+  {
+   "clf": "DT",
+   "cv_t1_macro_f1": 0.7088,
+   "cv_t2_f1": 0.947,
+   "test_t1_macro_f1": 0.8285,
+   "test_t2": {
+    "accuracy": 0.9569,
+    "precision": 0.9722,
+    "recall": 0.8974,
+    "f1": 0.9333,
+    "auc": 0.9356,
+    "tn_fn_tp_fp": {
+     "tn": 76,
+     "fp": 1,
+     "fn": 4,
+     "tp": 35
+    }
+   },
+   "cv_sec": 0.289,
+   "fit_sec": 0.062,
+   "n_features": 9752
+  },
+  {
+   "clf": "RF",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9897,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 77,
+     "fp": 0,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.747,
+   "fit_sec": 0.192,
+   "n_features": 9752
+  },
+  {
+   "clf": "CNB",
+   "cv_t1_macro_f1": 1.0,
+   "cv_t2_f1": 0.9829,
+   "test_t1_macro_f1": 1.0,
+   "test_t2": {
+    "accuracy": 0.9914,
+    "precision": 0.975,
+    "recall": 1.0,
+    "f1": 0.9873,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 76,
+     "fp": 1,
+     "fn": 0,
+     "tp": 39
+    }
+   },
+   "cv_sec": 0.172,
+   "fit_sec": 0.004,
+   "n_features": 9752
+  }
+ ],
+ "n_train": 426,
+ "n_test": 116,
+ "n_folds": 5,
+ "env": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "deps": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.3",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seed": 42,
+ "total_sec": 5.558
+}

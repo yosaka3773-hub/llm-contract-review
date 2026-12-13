@@ -17,16 +17,18 @@ contract_review/
 │   ├─ 一键复现.py               入口，按依赖顺序跑完全部
 │   ├─ 01_数据集/                生成合同语料.py、清洗与切分校验.py、划分与口径统计.py
 │   ├─ 02_数据分析/              探索性分析EDA.py
-│   ├─ 03_可视化/                画技术路线图.py、画甘特图.py、画清洗对比图.py、画基线对比图.py
-│   ├─ 04_文档/                  生成第11周文档.py、生成M1文档.py、生成M2文档.py、导出PDF.py
+│   ├─ 03_可视化/                画技术路线图.py、画甘特图.py、画清洗对比图.py、画基线对比图.py、
+│   │                            画M3训练曲线.py（第13周：损失/指标/提示词版本/成本 4 张图）
+│   ├─ 04_文档/                  生成第11周文档.py、生成M1文档.py、生成M2文档.py、生成M3文档.py、导出PDF.py
 │   └─ 05_模型/                  preprocess.py（统一预处理）、common_eval.py、00_特征工程消融.py、
 │                                01_规则基线.py、02_TFIDF线性.py、03_检索式kNN.py、04_汇总对比.py、
-│                                05_跨类别泛化.py
+│                                05_跨类别泛化.py、06_预实验选型.py、07_线性SGD迭代.py、
+│                                08_MLP浅层网络.py、09_大模型提示词.py、10_汇总M3.py
 ├─ data/
 │   ├─ raw/                      60 份合同原文 C001.txt ~ C060.txt
 │   └─ processed/                contracts.jsonl、clauses.csv、train.csv、test.csv
 ├─ outputs/                      实验产物（可由脚本重新生成）
-│   ├─ figures/                  19 张（EDA 8 + 路线图 + 甘特图 + 清洗 2 + 特征/基线 4 + 方法对比/混淆/LOCO）
+│   ├─ figures/                  23 张（EDA 8 + 路线图 + 甘特图 + 清洗 2 + 特征/基线 4 + 方法对比/混淆/LOCO + M3 训练曲线 4）
 │   ├─ tables/                   结果表与统计（clean/eda/split/feature_stats、model_comparison、generalization）
 │   ├─ predictions/              各方法的测试集预测
 │   └─ RESULTS.md                实验结果汇总（报告数字的唯一来源）
@@ -34,8 +36,9 @@ contract_review/
 │   ├─ 第11周-文献与技术路线/     docx + pdf
 │   ├─ 第12周-M1-EDA/             docx + pdf + 数据字典 xlsx
 │   ├─ 第12周-M2-数据清洗与基线/  docx（16 表 / 6 图）
+│   ├─ 第13周-M3-模型设计与初步训练/ docx（25 表 / 4 图）
 │   └─ 项目管理/                  里程碑达成表、AI 使用声明表
-├─ assets/templates/             课程模板副本（W11 / M1 / M2，构建文档用，不是交付物）
+├─ assets/templates/             课程模板副本（W11 / M1 / M2 / M3，构建文档用，不是交付物）
 ├─ notebooks/                    项目全流程演示.ipynb（答辩用，已带输出）
 ├─ logs/实验日志.md               每日记录（日期/任务/结果/问题/改进）
 ├─ PROJECT_SPEC.md               唯一口径（数据 / 指标 / 方法 / 环境边界）
@@ -63,6 +66,11 @@ python src/05_模型/00_特征工程消融.py
 python src/05_模型/01_规则基线.py && python src/05_模型/02_TFIDF线性.py && python src/05_模型/03_检索式kNN.py
 python src/03_可视化/画清洗对比图.py && python src/03_可视化/画基线对比图.py
 python src/05_模型/04_汇总对比.py && python src/05_模型/05_跨类别泛化.py
+# 第 13 周（M3）：预实验选型 → 三个候选的初步训练 → 汇总 → 图
+python src/05_模型/06_预实验选型.py
+python src/05_模型/07_线性SGD迭代.py && python src/05_模型/08_MLP浅层网络.py
+python src/05_模型/09_大模型提示词.py          # 需密钥，见下
+python src/05_模型/10_汇总M3.py && python src/03_可视化/画M3训练曲线.py
 python src/一键复现.py --check  # 只做口径校验，应输出 PASS
 python src/04_文档/导出PDF.py   # 可选：需要本机装 Word
 ```
@@ -83,6 +91,10 @@ python src/03_可视化/画技术路线图.py
   `out/figures/` 与仓库内版本**逐字节一致**；只有 docx 的元数据（生成时间）会变，正文不变。
 - 文档模板随仓库提供（`assets/templates/`），不依赖仓库外的文件。
 - PDF 导出是可选步骤，没装 Office 时跳过，不影响 Word 交付。
+- **大模型方法（第 13 周起）需要 API 密钥**，二选一：设环境变量 `DEEPSEEK_API_KEY`，
+  或在项目根目录建 `keys.local.json`（内容 `{"deepseek_api_key": "sk-..."}`，已被 `.gitignore` 忽略）。
+  缺密钥时 `一键复现.py` 会跳过该步骤并提示，其余步骤照常；不会用假数据顶替。
+  `09_大模型提示词.py --limit 6` 是探针模式，只跑 6 条检查接口与解析。
 
 ## 数据说明与已知限制
 
@@ -98,4 +110,6 @@ python src/03_可视化/画技术路线图.py
 | 周次 | 文件 |
 |---|---|
 | 第 11 周 | `docs/计算机2641-261103670106-余林波-文献与技术路线.docx` / `.pdf` |
-| 第 12 周（M1） | `docs/计算机2641-261103670106-余林波-M1-EDA.docx` / `.pdf` |
+| 第 12 周（M1） | `deliverables/第12周-M1-EDA/计算机2641-261103670106-余林波-M1-EDA.docx` / `.pdf` |
+| 第 12 周（M2） | `deliverables/第12周-M2-数据清洗与基线/计算机2641-261103670106-余林波-M2-数据清洗与基线复现.docx` |
+| 第 13 周（M3） | `deliverables/第13周-M3-模型设计与初步训练/计算机2641-261103670106-余林波-M3-模型设计与初步训练.docx` |

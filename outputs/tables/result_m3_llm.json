@@ -1,0 +1,280 @@
+{
+ "method": "M3-3 大模型提示词审核（DeepSeek, 少样本 + 检索上下文）",
+ "config": {
+  "api": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-chat",
+  "model_returned": "deepseek-flash",
+  "temperature": 0,
+  "max_tokens": 400,
+  "prompt_versions": 3,
+  "few_shot_k": 3,
+  "retrieval": "TF-IDF 余弦 top-3（与 C1 同一套相似度）",
+  "response_format": "json_object",
+  "workers": 4,
+  "retry": 3
+ },
+ "protocol": {
+  "dev_part": 86,
+  "test": 116,
+  "fit_part_for_retrieval": 340,
+  "note": "3 个提示词版本在验证集 86 条上比，胜出者在测试集 116 条上评一次"
+ },
+ "dev_versions": [
+  {
+   "prompt_version": 1,
+   "n": 86,
+   "n_parse_fail": 0,
+   "parse_fail_rate": 0.0,
+   "task1_category": {
+    "macro_f1": 0.9268,
+    "weighted_f1": 0.9442,
+    "accuracy": 0.9419
+   },
+   "task2_risk": {
+    "accuracy": 0.686,
+    "precision": 0.5185,
+    "recall": 0.9655,
+    "f1": 0.6747,
+    "auc": 0.7547,
+    "tn_fn_tp_fp": {
+     "tn": 31,
+     "fp": 26,
+     "fn": 1,
+     "tp": 28
+    }
+   },
+   "task2b_risk_type": {
+    "macro_f1": 0.6456,
+    "weighted_f1": 0.6763,
+    "accuracy": 0.6512
+   },
+   "latency_mean_sec": 0.471,
+   "latency_p90_sec": 0.686,
+   "tokens": {
+    "prompt": 24081,
+    "completion": 2210
+   },
+   "wall_sec": 10.1,
+   "model_returned": "deepseek-flash",
+   "elapsed_sec": 10.4
+  },
+  {
+   "prompt_version": 2,
+   "n": 86,
+   "n_parse_fail": 0,
+   "parse_fail_rate": 0.0,
+   "task1_category": {
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "task2_risk": {
+    "accuracy": 0.9419,
+    "precision": 0.8529,
+    "recall": 1.0,
+    "f1": 0.9206,
+    "auc": 0.9561,
+    "tn_fn_tp_fp": {
+     "tn": 52,
+     "fp": 5,
+     "fn": 0,
+     "tp": 29
+    }
+   },
+   "task2b_risk_type": {
+    "macro_f1": 0.9215,
+    "weighted_f1": 0.9467,
+    "accuracy": 0.9419
+   },
+   "latency_mean_sec": 0.49,
+   "latency_p90_sec": 0.683,
+   "tokens": {
+    "prompt": 46544,
+    "completion": 2163
+   },
+   "wall_sec": 10.5,
+   "model_returned": "deepseek-flash",
+   "elapsed_sec": 11.0
+  },
+  {
+   "prompt_version": 3,
+   "n": 86,
+   "n_parse_fail": 0,
+   "parse_fail_rate": 0.0,
+   "task1_category": {
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "task2_risk": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "auc": 1.0,
+    "tn_fn_tp_fp": {
+     "tn": 57,
+     "fp": 0,
+     "fn": 0,
+     "tp": 29
+    }
+   },
+   "task2b_risk_type": {
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "latency_mean_sec": 1.349,
+   "latency_p90_sec": 0.901,
+   "tokens": {
+    "prompt": 71398,
+    "completion": 5153
+   },
+   "wall_sec": 29.0,
+   "model_returned": "deepseek-flash",
+   "elapsed_sec": 71.4
+  }
+ ],
+ "best_version": 3,
+ "best_version_dev": {
+  "prompt_version": 3,
+  "n": 86,
+  "n_parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "task1_category": {
+   "macro_f1": 1.0,
+   "weighted_f1": 1.0,
+   "accuracy": 1.0
+  },
+  "task2_risk": {
+   "accuracy": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "auc": 1.0,
+   "tn_fn_tp_fp": {
+    "tn": 57,
+    "fp": 0,
+    "fn": 0,
+    "tp": 29
+   }
+  },
+  "task2b_risk_type": {
+   "macro_f1": 1.0,
+   "weighted_f1": 1.0,
+   "accuracy": 1.0
+  },
+  "latency_mean_sec": 1.349,
+  "latency_p90_sec": 0.901,
+  "tokens": {
+   "prompt": 71398,
+   "completion": 5153
+  },
+  "wall_sec": 29.0,
+  "model_returned": "deepseek-flash",
+  "elapsed_sec": 71.4
+ },
+ "test": {
+  "prompt_version": 3,
+  "n": 116,
+  "n_parse_fail": 0,
+  "parse_fail_rate": 0.0,
+  "task1_category": {
+   "macro_f1": 1.0,
+   "weighted_f1": 1.0,
+   "accuracy": 1.0
+  },
+  "task2_risk": {
+   "accuracy": 0.9397,
+   "precision": 0.8478,
+   "recall": 1.0,
+   "f1": 0.9176,
+   "auc": 0.9962,
+   "tn_fn_tp_fp": {
+    "tn": 70,
+    "fp": 7,
+    "fn": 0,
+    "tp": 39
+   }
+  },
+  "task2b_risk_type": {
+   "macro_f1": 0.9237,
+   "weighted_f1": 0.9482,
+   "accuracy": 0.9397
+  },
+  "latency_mean_sec": 0.632,
+  "latency_p90_sec": 0.833,
+  "tokens": {
+   "prompt": 95961,
+   "completion": 7084
+  },
+  "wall_sec": 18.3,
+  "model_returned": "deepseek-flash",
+  "elapsed_sec": 18.6
+ },
+ "task1_category": {
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "accuracy": 1.0
+ },
+ "task2_risk": {
+  "accuracy": 0.9397,
+  "precision": 0.8478,
+  "recall": 1.0,
+  "f1": 0.9176,
+  "auc": 0.9962,
+  "tn_fn_tp_fp": {
+   "tn": 70,
+   "fp": 7,
+   "fn": 0,
+   "tp": 39
+  }
+ },
+ "task2b_risk_type": {
+  "macro_f1": 0.9237,
+  "weighted_f1": 0.9482,
+  "accuracy": 0.9397
+ },
+ "runtime_sec": 111.373,
+ "runtime_detail": {
+  "dev_3_versions_sec": 92.8,
+  "test_sec": 18.6
+ },
+ "gpu": {
+  "used": false,
+  "memory_mb": 0,
+  "note": "远端 API 推理，本机不占 GPU/显存；成本按 token 计"
+ },
+ "total_tokens": {
+  "dev": {
+   "1": {
+    "prompt": 24081,
+    "completion": 2210
+   },
+   "2": {
+    "prompt": 46544,
+    "completion": 2163
+   },
+   "3": {
+    "prompt": 71398,
+    "completion": 5153
+   }
+  },
+  "test": {
+   "prompt": 95961,
+   "completion": 7084
+  }
+ },
+ "env": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "deps": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.3",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seed": 42
+}

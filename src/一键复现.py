@@ -31,13 +31,24 @@ STEPS = [
     ('基线 B TF-IDF', 'src/05_模型/02_TFIDF线性.py', []),
     ('方法 C1 检索式 kNN', 'src/05_模型/03_检索式kNN.py', []),
     ('M2 基线对比图', 'src/03_可视化/画基线对比图.py', []),
+    # ---- 第 13 周 M3：模型设计与初步训练（预实验 → 三个候选 → 汇总 → 图）----
+    ('M3 预实验选型', 'src/05_模型/06_预实验选型.py', []),
+    ('M3-1 SGD 线性迭代', 'src/05_模型/07_线性SGD迭代.py', []),
+    ('M3-2 MLP 浅层网络', 'src/05_模型/08_MLP浅层网络.py', []),
+    ('M3-3 大模型提示词', 'src/05_模型/09_大模型提示词.py', []),   # 需要 DEEPSEEK_API_KEY
+    ('M3 结果汇总', 'src/05_模型/10_汇总M3.py', []),
+    ('M3 训练曲线图', 'src/03_可视化/画M3训练曲线.py', []),
 ]
+
+# 需要外部服务（大模型 API）的步骤：缺密钥时跳过并提示，不阻塞其他步骤
+NEEDS_KEY = {'src/05_模型/09_大模型提示词.py'}
 
 # 文档（需要 python-docx；缺失时跳过并提示）
 DOC_STEPS = [
     ('第11周文档', 'src/04_文档/生成第11周文档.py', []),
     ('M1-EDA 文档', 'src/04_文档/生成M1文档.py', []),
     ('M2 文档', 'src/04_文档/生成M2文档.py', []),
+    ('M3 文档', 'src/04_文档/生成M3文档.py', []),
 ]
 
 OPTIONAL = [('导出 PDF（需 Word）', 'src/04_文档/导出PDF.py', [])]
@@ -49,8 +60,18 @@ def has_docx():
     return r.returncode == 0
 
 
+def has_key():
+    """检查大模型 API 密钥是否就绪（环境变量或 keys.local.json）。"""
+    if os.environ.get('DEEPSEEK_API_KEY', '').strip():
+        return True
+    return os.path.exists(os.path.join(ROOT, 'keys.local.json'))
+
+
 def run_group(steps):
     for name, script, args in steps:
+        if script in NEEDS_KEY and not has_key():
+            print('\n[跳过] %s：未找到大模型密钥（DEEPSEEK_API_KEY 或 keys.local.json）' % script)
+            continue
         print('\n=== %s (%s) ===' % (name, script))
         r = subprocess.run([PY, os.path.join(ROOT, script)] + args, cwd=ROOT)
         if r.returncode != 0:

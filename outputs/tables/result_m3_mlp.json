@@ -1,0 +1,353 @@
+{
+ "method": "M3-2 字符 n-gram + 浅层神经网络（MLP 128+ReLU, Adam）",
+ "config": {
+  "analyzer": "char_wb",
+  "ngram_range": [
+   2,
+   4
+  ],
+  "n_features": 9752,
+  "hidden_layer_sizes": [
+   128,
+   64
+  ],
+  "activation": "relu",
+  "optimizer": "adam",
+  "learning_rate_init": 0.001,
+  "alpha(L2)": 0.0001,
+  "batch": 32,
+  "epochs": 25,
+  "loss": "log_loss(交叉熵)",
+  "early_stop": "验证损失 patience=5",
+  "params": 1256705
+ },
+ "protocol": {
+  "fit_part": 340,
+  "dev_part": 86,
+  "final_train": 426,
+  "test": 116,
+  "dev_seed": 42,
+  "note": "曲线用 340/86；最终指标用 426 重训 + 116 测试"
+ },
+ "task2_risk": {
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "auc": 1.0,
+  "tn_fn_tp_fp": {
+   "tn": 77,
+   "fp": 0,
+   "fn": 0,
+   "tp": 39
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.490372,
+   "val_loss": 0.50524,
+   "val_f1": 0.0667,
+   "val_auc": 1.0,
+   "sec": 0.4118
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.258397,
+   "val_loss": 0.285288,
+   "val_f1": 0.9825,
+   "val_auc": 1.0,
+   "sec": 0.4038
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.089367,
+   "val_loss": 0.112336,
+   "val_f1": 0.9825,
+   "val_auc": 1.0,
+   "sec": 0.4073
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.021255,
+   "val_loss": 0.034152,
+   "val_f1": 0.9825,
+   "val_auc": 1.0,
+   "sec": 0.4103
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.004634,
+   "val_loss": 0.010702,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.411
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.001325,
+   "val_loss": 0.004252,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4195
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.000476,
+   "val_loss": 0.002176,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4182
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.000222,
+   "val_loss": 0.0011,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4212
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.00012,
+   "val_loss": 0.000626,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4164
+  },
+  {
+   "epoch": 10,
+   "train_loss": 7.7e-05,
+   "val_loss": 0.000347,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.421
+  },
+  {
+   "epoch": 11,
+   "train_loss": 5.4e-05,
+   "val_loss": 0.000209,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4219
+  },
+  {
+   "epoch": 12,
+   "train_loss": 4.1e-05,
+   "val_loss": 0.000135,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4207
+  },
+  {
+   "epoch": 13,
+   "train_loss": 3.4e-05,
+   "val_loss": 9.3e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4227
+  },
+  {
+   "epoch": 14,
+   "train_loss": 2.8e-05,
+   "val_loss": 7e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4205
+  },
+  {
+   "epoch": 15,
+   "train_loss": 2.4e-05,
+   "val_loss": 5.4e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.433
+  },
+  {
+   "epoch": 16,
+   "train_loss": 2.1e-05,
+   "val_loss": 4.4e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4393
+  },
+  {
+   "epoch": 17,
+   "train_loss": 1.9e-05,
+   "val_loss": 3.7e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4402
+  },
+  {
+   "epoch": 18,
+   "train_loss": 1.6e-05,
+   "val_loss": 3.2e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4439
+  },
+  {
+   "epoch": 19,
+   "train_loss": 1.5e-05,
+   "val_loss": 2.9e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4392
+  },
+  {
+   "epoch": 20,
+   "train_loss": 1.4e-05,
+   "val_loss": 2.5e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4426
+  },
+  {
+   "epoch": 21,
+   "train_loss": 1.3e-05,
+   "val_loss": 2.3e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4459
+  },
+  {
+   "epoch": 22,
+   "train_loss": 1.2e-05,
+   "val_loss": 2.1e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4437
+  },
+  {
+   "epoch": 23,
+   "train_loss": 1.2e-05,
+   "val_loss": 2e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4475
+  },
+  {
+   "epoch": 24,
+   "train_loss": 1.1e-05,
+   "val_loss": 1.9e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4449
+  },
+  {
+   "epoch": 25,
+   "train_loss": 1e-05,
+   "val_loss": 1.8e-05,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "sec": 0.4446
+  }
+ ],
+ "hyper_search": [
+  {
+   "hidden": "64",
+   "alpha": 0.0001,
+   "epochs_run": 25,
+   "best_epoch": 23,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "val_loss": 0.008719,
+   "sec": 5.6
+  },
+  {
+   "hidden": "64",
+   "alpha": 0.001,
+   "epochs_run": 25,
+   "best_epoch": 25,
+   "val_f1": 0.9825,
+   "val_auc": 1.0,
+   "val_loss": 0.034701,
+   "sec": 5.94
+  },
+  {
+   "hidden": "128",
+   "alpha": 0.0001,
+   "epochs_run": 25,
+   "best_epoch": 25,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "val_loss": 0.003631,
+   "sec": 12.46
+  },
+  {
+   "hidden": "128",
+   "alpha": 0.001,
+   "epochs_run": 25,
+   "best_epoch": 25,
+   "val_f1": 0.9825,
+   "val_auc": 1.0,
+   "val_loss": 0.028146,
+   "sec": 10.79
+  },
+  {
+   "hidden": "128-64",
+   "alpha": 0.0001,
+   "epochs_run": 25,
+   "best_epoch": 25,
+   "val_f1": 1.0,
+   "val_auc": 1.0,
+   "val_loss": 1.8e-05,
+   "sec": 10.69
+  },
+  {
+   "hidden": "128-64",
+   "alpha": 0.001,
+   "epochs_run": 12,
+   "best_epoch": 7,
+   "val_f1": 0.9825,
+   "val_auc": 1.0,
+   "val_loss": 0.016123,
+   "sec": 5.46
+  }
+ ],
+ "best_hyper": {
+  "hidden": "128-64",
+  "alpha": 0.0001,
+  "epochs_run": 25,
+  "best_epoch": 25,
+  "val_f1": 1.0,
+  "val_auc": 1.0,
+  "val_loss": 1.8e-05,
+  "sec": 10.69
+ },
+ "runtime_sec": 66.684,
+ "runtime_detail": {
+  "search_sec": 50.956,
+  "final_fit_sec": 15.625,
+  "per_epoch_sec": 0.4276,
+  "extra_tasks_sec": 29.387
+ },
+ "gpu": {
+  "used": false,
+  "memory_mb": 0,
+  "note": "sklearn CPU 实现，未调用 GPU；显存占用 0（若要上 CNN/BERT 才需要 GPU）"
+ },
+ "env": {
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "deps": {
+   "pandas": "3.0.6",
+   "numpy": "2.5.3",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seed": 42,
+ "task1_category": {
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "accuracy": 1.0
+ },
+ "task2b_risk_type": {
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "accuracy": 1.0
+ }
+}

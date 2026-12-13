@@ -26,6 +26,22 @@ def load():
     return train, test
 
 
+def dev_split(train, test_size=0.2, seed=42):
+    """从训练集中再切一份"训练/验证"（dev）划分，供第 13 周的训练曲线使用。
+
+    输入：train —— 训练集 DataFrame（426 条）；test_size 验证比例；seed 随机种子
+    输出：(idx_fit, idx_dev) —— 两个行号数组
+    为什么要有它：训练/验证曲线不能拿测试集当验证集（那等于用测试集调参）。
+        三个候选模型（07/08/09 脚本）共用这一份划分，保证曲线横向可比；
+        最终指标一律用"全训练集重训 + 测试集评一次"的协议（见各脚本主函数）。
+    """
+    from sklearn.model_selection import train_test_split
+    idx = np.arange(len(train))
+    a, b = train_test_split(idx, test_size=test_size, stratify=train['is_risk'].values,
+                            random_state=seed)
+    return np.sort(a), np.sort(b)
+
+
 def eval_risk(y_true, y_pred, y_score=None):
     """风险识别（正类=1）四项指标。y_score 为空时 AUC 记 None。"""
     out = {

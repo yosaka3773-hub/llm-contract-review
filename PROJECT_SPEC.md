@@ -27,6 +27,11 @@
   - 训练：48 份 / 462 条（风险 154，33.33%）
   - 测试：12 份 / 116 条（风险 39，33.62%）
 
+> ⚠️ 已知缺陷（2026-12-13 第 13 周发现，未修）：生成脚本对"大写金额 / ￥数字"与"三档付款比例"
+> 分别独立抽样，导致 **9 条金额句大小写不一致、7 条支付比例合计 ≠ 100%**，而风险标签只看是否命中风险模板，
+> 不覆盖"数值自洽"这一维度。决定：**不改数据**（改了要重跑全链），第 14 周用"数值一致性规则"单独处理，
+> 并在报告里写成"已知的标签噪声"。统计见 `outputs/tables/m3_summary.json` 的 `label_noise` 字段。
+>
 > ⚠️ 已知泄漏：`risk_type` 由 `category` 唯一决定（纯度 100%）。
 > **建模输入只能是 `text`**，禁止把 `category`、`heading`、`doc_id`、`clause_no` 作为特征。
 
@@ -43,10 +48,14 @@
 | A | 规则基线（正则 + 关键词 + 规则表） | 纯 Python | 第 12 周已作为 M2 基线复现 |
 | B | TF-IDF + 逻辑回归 / 线性 SVM | scikit-learn | 第 12 周已作为 M2 基线复现 |
 | C1 | 检索式审核（TF-IDF 余弦 + k 近邻投票，RAG 的检索环节） | scikit-learn | 已实现，第 13 周纳入对比 |
-| C2 | 大模型提示词（含检索上下文） | 需 OpenAI 兼容 API 或本地权重 | **可选**，无通路则不启用，绝不虚构结果 |
+| C2 | 大模型提示词（含检索上下文） | DeepSeek OpenAI 兼容 API（第 13 周已打通） | **已启用**：`src/05_模型/09_大模型提示词.py`，提示词迭代 v1→v3，结果见 M3 报告 |
 
-> 方法数保证 ≥ 3（A、B、C1），符合"至少三种模型或方法对比"的要求；
-> C2 若可用则作为第 4 种方法补充，不影响前三种的完整性。
+> 方法数保证 ≥ 3（A、B、C1）；第 13 周（M3）在此之上确定三个候选：
+> **M3-1 SGD 线性（B 的迭代实现）、M3-2 MLP 浅层网络（非线性扩展）、M3-3 大模型提示词（C2 落地）**，
+> 与 M2 共用同一数据划分、同一 `preprocess.py`、同一 `common_eval.py` 指标。
+>
+> C2 的密钥不进仓库：环境变量 `DEEPSEEK_API_KEY` 或 `keys.local.json`（`.gitignore` 已忽略）。
+> 缺密钥时脚本直接报错退出，**不允许用编造结果顶替**。
 
 ## 4. 指标定义（统一）
 
@@ -83,14 +92,15 @@ logs/         过程：实验日志.md
 | W11 | 文献与技术路线 | `deliverables/第11周-文献与技术路线/`（docx + pdf） |
 | M1 | EDA 报告 + 数据字典 | `deliverables/第12周-M1-EDA/`（docx + pdf + 数据字典 xlsx） |
 | M2 | 数据清洗与基线复现报告 | `deliverables/第12周-M2-数据清洗与基线/`（docx，16 表 / 6 图） |
-| — | 图 19 张 | `outputs/figures/` |
-| — | 统计与结果 | `outputs/tables/`（clean/eda/split/feature/result/model_comparison/generalization） |
+| M3 | 模型设计与初步训练报告 + 配置表 + 训练记录 | `deliverables/第13周-M3-模型设计与初步训练/`（docx，18 表 / 4 图） |
+| — | 图 23 张（M3 新增 fig_m3_loss / metric_epoch / prompt / cost） | `outputs/figures/` |
+| — | 统计与结果 | `outputs/tables/`（clean/eda/split/feature/result/model_comparison/generalization、m3_prescreen、result_m3_sgd/mlp/llm、m3_history_*、m3_comparison、m3_summary） |
 
 ## 7. 一致性规则（每次改东西前过一遍）
 
 1. 数字只能来自 `out/*.json` 或脚本输出，不许手抄记忆里的值。
 2. 改数据（种子、份数、句库）→ 必须按顺序重跑：`生成合同语料 → 探索性分析EDA → 划分与口径统计 →
-   清洗与切分校验 → 00_特征工程消融 → 01/02/03 模型 → 画图 → 生成M1/M2文档`，
+   清洗与切分校验 → 00_特征工程消融 → 01/02/03 模型 → 06~10 M3 模型与汇总 → 画图 → 生成M1/M2/M3文档`，
    并检查所有文档中的 578 / 193 / 33.4% / 61 / 10.6% / 517 / 426 / 116 是否同步。
 3. 改方法或指标 → 先改本文件，再改文档，最后改代码。
 4. 文档里不写"无法复现"的数字（如"约 30%"），要么精确、要么写范围。
@@ -104,6 +114,9 @@ logs/         过程：实验日志.md
   **该环境未安装 jieba 与 python-docx**——因此特征方案用字符 n-gram（不依赖分词），
   文档生成另用装了 python-docx 的解释器（Python 3.14），两者互不影响。
 - 不可用（且**不主动安装**）：torch、transformers、openai、sentence-transformers、ollama
+- 第 13 周新增通路：**DeepSeek API**（`https://api.deepseek.com/chat/completions`，模型 `deepseek-chat`，
+  接口自报 `deepseek-flash`）。用标准库 `urllib` 直接调，没有为此安装任何包；
+  密钥只从环境变量或 `keys.local.json` 读取，不进 git。本机仍无 GPU 依赖，三个候选全部 CPU 跑完。
 - 硬件：14 核 / 16 GB / RTX 4060 Laptop 8 GB（本项目用不到 GPU）
 - 原则：**实验必须在本机现有依赖内跑通**；需要新依赖时先评估是否会影响用户已有环境
   （protobuf / numpy 这类承重墙尤其小心），能不用就不用。
