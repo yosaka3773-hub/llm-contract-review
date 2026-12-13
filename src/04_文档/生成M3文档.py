@@ -188,7 +188,12 @@ def _borders(table):
 
 
 def add_table(anchor, header, rows, widths=None, size=9.5):
-    """插入表格（表题由调用方在表格上方另起一段）。"""
+    """插入表格（表题由调用方在表格上方另起一段）。
+
+    字号统一放大：模板正文是 12 pt、五号表字偏小，表格在 A4 上不够醒目，
+    这里把各表的基准字号放大 25%（上限 11.5 pt，约等于正文五号），表宽仍按可用版心 14.6 cm 等比缩放。
+    """
+    size = min(11.5, round(size * 1.25, 1))
     t = d.add_table(rows=1 + len(rows), cols=len(header))
     try:
         t.style = d.styles['Table Grid']
@@ -1384,6 +1389,15 @@ def build_appF(anchor):
 put_after('附录F 代码仓库提交记录', build_appF)
 
 # ================================================================== 保存
+# 图表标题统一加粗到 11 pt：模板给的标题字号偏小，加粗后与加大的表格配套，翻页时更好找
+import re as _re
+_cap = _re.compile(r'^(表|图)\s?[0-9A-Z]+-[0-9]+')
+for _p in d.paragraphs:
+    if _p.alignment == WD_ALIGN_PARAGRAPH.CENTER and _cap.match(_p.text.strip()):
+        for _r in _p.runs:
+            _r.font.size = Pt(11)
+            _r.bold = True
+
 os.makedirs(OUT_DIR, exist_ok=True)
 d.save(OUT)
 print('已生成', OUT)
