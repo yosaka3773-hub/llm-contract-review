@@ -100,6 +100,75 @@ for p in d.paragraphs:
                 r._element.getparent().remove(r._element)
             p.add_run(v)
 
+# ---------------- 封面信息表（用表格框起来）----------------
+COVER_ROWS = [
+    ('课程名称：', '机器学习实验'),
+    ('项目题目：', '大语言模型合同审核'),
+    ('学生学号：', '261103670106'),
+    ('专业班级：', '计算机2641'),
+    ('学生姓名：', '余林波'),
+    ('学生成绩：', ''),
+    ('指导教师（职称）：', '张鹏鹏（讲师）'),
+    ('项目起止时间：', '2026-11-16 至 2027-01-01'),
+]
+
+
+def _set_cell_text(cell, text, size=16, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT):
+    cell.text = ''
+    p = cell.paragraphs[0]
+    p.alignment = align
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.line_spacing = 1.2
+    run = p.add_run(text)
+    run.font.size = Pt(size)
+    run.bold = bold
+    run.font.name = '宋体'
+    run._element.rPr.rFonts.set(qn('w:eastAsia'), '宋体')
+    cell.vertical_alignment = 1  # center
+
+
+def _add_cover_table(doc):
+    """把封面 8 项基本信息（课程名称/项目题目/学号/班级/姓名/成绩/指导教师/起止时间）用带边框表格框起来。"""
+    old = []
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        for label, _ in COVER_ROWS:
+            if t.startswith(label.replace('：', '')):
+                old.append(p)
+                break
+    anchor = None
+    for p in doc.paragraphs:
+        if p.text.strip() == '成绩评定表':
+            anchor = p
+            break
+    if anchor is None:
+        anchor = old[-1] if old else doc.paragraphs[18]
+    table = doc.add_table(rows=len(COVER_ROWS), cols=2)
+    try:
+        table.style = doc.styles['Table Grid']
+    except KeyError:
+        table.style = doc.styles['Normal Table']
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    widths = [Cm(6.0), Cm(8.4)]
+    for ri, (label, val) in enumerate(COVER_ROWS):
+        row = table.rows[ri]
+        row.height = Cm(1.05)
+        _set_cell_text(row.cells[0], label, size=16, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER)
+        _set_cell_text(row.cells[1], val, size=16, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER)
+        row.cells[0].width = widths[0]
+        row.cells[1].width = widths[1]
+    # 表格插到“成绩评定表”之前，并删除原来的 8 行纯文字段落
+    anchor._p.addprevious(table._tbl)
+    sp_after = copy.deepcopy(anchor._p)
+    anchor._p.addprevious(sp_after)
+    for p in old:
+        p._p.getparent().remove(p._p)
+    return table
+
+
+_add_cover_table(d)
+
 # ---------------- 抓取锚点 ----------------
 def find_para(text, exact=True):
     for p in d.paragraphs:
