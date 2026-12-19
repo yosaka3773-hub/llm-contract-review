@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 ~$*
 keys.local.json
+Thumbs.db
+.DS_Store
+.idea/
+.ipynb_checkpoints/

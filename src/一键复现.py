@@ -38,10 +38,18 @@ STEPS = [
     ('M3-3 大模型提示词', 'src/05_模型/09_大模型提示词.py', []),   # 需要 DEEPSEEK_API_KEY
     ('M3 结果汇总', 'src/05_模型/10_汇总M3.py', []),
     ('M3 训练曲线图', 'src/03_可视化/画M3训练曲线.py', []),
+    # ---- 第 14 周 M4/M5：对比实验（含 LOCO）→ 优化与失败归因 → 图 ----
+    ('M4 对比实验', 'src/05_模型/11_M4对比实验.py', []),     # 含大模型 LOCO，需要密钥
+    ('M5 优化与失败归因', 'src/05_模型/12_M5优化实验.py', []),  # 提示词 v4/阈值/融合/数值审计，需要密钥
+    ('M4/M5 图表', 'src/03_可视化/画M4M5图.py', []),
 ]
 
+# 生成 PPT 的步骤需要 python-pptx；打包 M7 需要 docx+pptx
+NEEDS_PPTX = {'src/04_文档/生成答辩PPT.py', 'src/04_文档/生成M7材料.py'}
+
 # 需要外部服务（大模型 API）的步骤：缺密钥时跳过并提示，不阻塞其他步骤
-NEEDS_KEY = {'src/05_模型/09_大模型提示词.py'}
+NEEDS_KEY = {'src/05_模型/09_大模型提示词.py',
+             'src/05_模型/11_M4对比实验.py', 'src/05_模型/12_M5优化实验.py'}
 
 # 文档（需要 python-docx；缺失时跳过并提示）
 DOC_STEPS = [
@@ -49,6 +57,14 @@ DOC_STEPS = [
     ('M1-EDA 文档', 'src/04_文档/生成M1文档.py', []),
     ('M2 文档', 'src/04_文档/生成M2文档.py', []),
     ('M3 文档', 'src/04_文档/生成M3文档.py', []),
+    ('M4 文档', 'src/04_文档/生成M4文档.py', []),
+    ('M5 文档', 'src/04_文档/生成M5文档.py', []),
+    ('M6 文档', 'src/04_文档/生成M6文档.py', []),
+    ('报告初稿(M6)', 'src/04_文档/生成报告.py', []),
+    ('答辩 PPT', 'src/04_文档/生成答辩PPT.py', []),
+    ('报告定稿(M7)', 'src/04_文档/生成报告.py',
+     ['deliverables/第16周-M7-最终材料与答辩/计算机2641-261103670106-余林波-综合实践项目报告.docx']),
+    ('M7 材料打包', 'src/04_文档/生成M7材料.py', []),
 ]
 
 OPTIONAL = [('导出 PDF（需 Word）', 'src/04_文档/导出PDF.py', [])]
@@ -57,6 +73,12 @@ OPTIONAL = [('导出 PDF（需 Word）', 'src/04_文档/导出PDF.py', [])]
 def has_docx():
     """检查当前解释器是否安装了 python-docx。"""
     r = subprocess.run([PY, '-c', 'import docx'], capture_output=True)
+    return r.returncode == 0
+
+
+def has_pptx():
+    """检查当前解释器是否安装了 python-pptx。"""
+    r = subprocess.run([PY, '-c', 'import pptx'], capture_output=True)
     return r.returncode == 0
 
 
