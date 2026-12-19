@@ -1,0 +1,63 @@
+{
+ "llm_v3_test": {
+  "F1": 0.9176,
+  "P": 0.8478,
+  "R": 1.0,
+  "fp": 7,
+  "fn": 0
+ },
+ "llm_v4_test": {
+  "F1": 0.987,
+  "P": 1.0,
+  "R": 0.9744,
+  "fp": 0,
+  "fn": 1
+ },
+ "llm_v4_dev": {
+  "F1": 0.9643,
+  "P": 1.0,
+  "R": 0.931
+ },
+ "best_conf_threshold_v3": {
+  "threshold": 80,
+  "F1": 0.963,
+  "P": 0.9286,
+  "R": 1.0,
+  "n_pred_pos": 42
+ },
+ "best_conf_threshold_v4": {
+  "threshold": 0,
+  "F1": 0.987,
+  "P": 1.0,
+  "R": 0.9744,
+  "n_pred_pos": 38
+ },
+ "loco_best_fusion": {
+  "方案": "规则+大模型v3",
+  "w": 0.4,
+  "t": 0.5,
+  "LOCO平均F1": 0.9266
+ },
+ "fusion_p1_test": {
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "auc": 1.0,
+  "tn_fn_tp_fp": {
+   "tn": 77,
+   "fp": 0,
+   "fn": 0,
+   "tp": 39
+  }
+ },
+ "numeric_audit": {
+  "amount_mismatch": 9,
+  "ratio_sum_ne_100": 7,
+  "boilerplate": 77
+ },
+ "loco_rule_f1": 0.8397400000000002,
+ "loco_lr_f1": 0.6340899999999999,
+ "loco_llm_f1": 0.8383799999999999,
+ "runtime_sec": 224.3
+}

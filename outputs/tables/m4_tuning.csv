@@ -1,0 +1,19 @@
+﻿方法,配置,验证集 F1,验证集 AUC,是否选定,来源
+M3-1 SGD 线性,"eta0=0.01, alpha=1e-06, 30轮×32",0.8846,0.9994,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.01, alpha=1e-05, 30轮×32",0.8846,0.9994,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.01, alpha=0.0001, 30轮×32",0.8846,0.9994,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.03, alpha=1e-06, 30轮×32",0.9825,1.0,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.03, alpha=1e-05, 30轮×32",0.9825,1.0,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.03, alpha=0.0001, 30轮×32",0.9825,1.0,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.1, alpha=1e-06, 30轮×32",1.0,1.0,是,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.1, alpha=1e-05, 30轮×32",1.0,1.0,,result_m3_sgd.json
+M3-1 SGD 线性,"eta0=0.1, alpha=0.0001, 30轮×32",1.0,1.0,,result_m3_sgd.json
+M3-2 MLP,"hidden=64, alpha=0.0001, 轮数=23",1.0,1.0,,result_m3_mlp.json
+M3-2 MLP,"hidden=64, alpha=0.001, 轮数=25",0.9825,1.0,,result_m3_mlp.json
+M3-2 MLP,"hidden=128, alpha=0.0001, 轮数=25",1.0,1.0,,result_m3_mlp.json
+M3-2 MLP,"hidden=128, alpha=0.001, 轮数=25",0.9825,1.0,,result_m3_mlp.json
+M3-2 MLP,"hidden=128-64, alpha=0.0001, 轮数=25",1.0,1.0,是,result_m3_mlp.json
+M3-2 MLP,"hidden=128-64, alpha=0.001, 轮数=7",0.9825,1.0,,result_m3_mlp.json
+M3-3 大模型提示词,v1（零样本）,0.6747,0.7547,,result_m3_llm.json
+M3-3 大模型提示词,v2（少样本检索top-3）,0.9206,0.9561,,result_m3_llm.json
+M3-3 大模型提示词,v3（少样本+判定口径+置信度+JSON）,1.0,1.0,是,result_m3_llm.json

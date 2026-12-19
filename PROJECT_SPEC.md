@@ -93,7 +93,11 @@ logs/         过程：实验日志.md
 | W11 | 文献与技术路线 | `deliverables/第11周-文献与技术路线/`（docx + pdf） |
 | M1 | EDA 报告 + 数据字典 | `deliverables/第12周-M1-EDA/`（docx + pdf + 数据字典 xlsx） |
 | M2 | 数据清洗与基线复现报告 | `deliverables/第12周-M2-数据清洗与基线/`（docx，16 表 / 6 图） |
-| M3 | 模型设计与初步训练报告 + 配置表 + 训练记录 | `deliverables/第13周-M3-模型设计与初步训练/`（docx，18 表 / 4 图） |
+| M3 | 模型设计与初步训练报告 + 配置表 + 训练记录 | `deliverables/第13周-M3-模型设计与初步训练/`（docx，27 表 / 4 图） |
+| M4 | 对比实验报告（六方法同分布 + LOCO + 调参） | `deliverables/第14周-M4-对比实验/`（docx，10 表 / 4 图） |
+| M5 | 优化与失败归因记录 | `deliverables/第14周-M5-优化与失败归因/`（docx，9 表 / 6 图） |
+| M6 | 可视化与英文写作 + 报告初稿 | `deliverables/第15周-M6-可视化与英文写作/`（M6 docx + 报告初稿 docx） |
+| M7 | 最终材料 + 答辩 PPT | `deliverables/第16周-M7-最终材料与答辩/`（最终报告 docx+pdf、PPT、七项材料 zip） |
 | — | 图 23 张（M3 新增 fig_m3_loss / metric_epoch / prompt / cost） | `outputs/figures/` |
 | — | 统计与结果 | `outputs/tables/`（clean/eda/split/feature/result/model_comparison/generalization、m3_prescreen、result_m3_sgd/mlp/llm、m3_history_*、m3_comparison、m3_summary） |
 
